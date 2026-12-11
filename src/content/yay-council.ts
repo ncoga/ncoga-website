@@ -7,6 +7,8 @@ export type YayCouncilLeader = {
   height?: number;
   /** Square-crop anchor. Omitted portraits use the shared position. */
   photoPosition?: string;
+  /** Shown when a published biography does not yet carry the role. */
+  role?: string;
   bio?: readonly string[];
   link?: {
     lead: string;
@@ -19,10 +21,10 @@ export type YayCouncilLeader = {
 export const yayCouncilLeaders: readonly YayCouncilLeader[] = [
   {
     name: "Anna Agbotse, MPA",
-    image: "/images/council-leaders/Anna-agbotse.jpg",
-    width: 1053,
-    height: 1872,
-    photoPosition: "center 32%",
+    image: "/images/council-leaders/anna-agbotse.jpeg",
+    width: 1290,
+    height: 2203,
+    photoPosition: "center 12%",
     bio: [
       "Anna Agbotse is a public administration professional and community leader passionate about diaspora engagement, social equity, and institutional development. She serves as Chair of Public Affairs and Co-Chair of Internal Affairs for NCOGA YAY, where she advances strategic partnerships, organizational development, and initiatives connecting young Ghanaians across the diaspora, including engagement with Ghana’s diplomatic missions in the U.S. and at the United Nations.",
       "Professionally, Anna works in Human Resources within the Office of Inclusion at one of the nation’s largest healthcare systems and serves on a Community Advisory Board for an NIH-supported mental health initiative focused on immigrant communities. She holds a Master of Public Administration from Rutgers University and received the Class of 1962 Presidential Public Service Award as its first undergraduate recipient in the history of Rutgers University. She has also received a special recognition award from the United States Senate and Congress.",
@@ -50,13 +52,15 @@ export const yayCouncilLeaders: readonly YayCouncilLeader[] = [
     ],
   },
   {
-    name: "Tizard Ofori Twum Carlton",
-    image: "/images/council-leaders/Tizard.jpg",
-    width: 849,
-    height: 1080,
+    name: "Daphne Johnson",
+    image: "/images/council-leaders/daphne-johnson.PNG",
+    width: 1199,
+    height: 1312,
+    photoPosition: "center 28%",
     bio: [
-      "Tizard Ofori Twum Carlton serves as Co-Chair of Public Communications for NCOGA YAY, supporting strategic communications, diaspora engagement, and initiatives that strengthen connections between Ghanaians abroad and their homeland. He brings a background in engineering, public service, and organizational leadership, currently holding a senior avionics engineering position within the Ghana Air Force, specializing in Airbus aircraft systems.",
-      "A trained computer engineer, Tizard holds a certificate in Peace Support Operations and is pursuing a Master’s degree in International Business Management at the University of East London. He also serves as Chief Technical Officer of Enviral GH, an NGO focused on electronic waste awareness in West Africa, and is the founder of Hyperspace Recording, a Ghana-based record label and talent management company. His work reflects a commitment to innovation, effective communication, and strengthening opportunities for Ghanaian communities worldwide.",
+      "Daphne Johnson serves as Co-Chair of Internal Affairs for NCOGA Young Adult & Youth (NCOGA YAY). She is a mental health professional with experience coordinating and managing therapeutic services for youth.",
+      "Daphne earned her Bachelor of Science in Health Sciences from Stockton University in New Jersey. She is passionate about advancing the mental health and well-being of youth and young adults and fostering environments where they feel supported, connected, and empowered to thrive.",
+      "Through her leadership with NCOGA YAY, Daphne is committed to strengthening organizational engagement, fostering meaningful connections, and contributing to the development of a supportive and inclusive community for the next generation of young Ghanaians.",
     ],
   },
   {
@@ -93,9 +97,10 @@ export const yayCouncilLeaders: readonly YayCouncilLeader[] = [
   },
   {
     name: "Getrude Eshun",
-    image: "/images/council-leaders/Getrude.jpeg",
-    width: 3024,
-    height: 4032,
+    image: "/images/council-leaders/getrude.png",
+    width: 1145,
+    height: 1374,
+    photoPosition: "center 20%",
     bio: [
       "Getrude Eshun serves as Co-Chair of Public Communications for NCOGA YAY, where she supports creative storytelling, cultural engagement, and initiatives that strengthen the organization’s visibility and connection with the Ghanaian diaspora. With a background in entertainment, modeling, and dance, she brings creativity and an appreciation for Ghanaian culture, using music, movement, and artistic expression to celebrate heritage and bring communities together.",
       "Professionally, Getrude is a Registered Nurse and holds a Bachelor of Science in Nursing from Rutgers University–Newark. Her unique combination of healthcare experience and creative talent brings a vibrant perspective to NCOGA YAY, where she is known for bringing Ghanaian culture to life through rhythm, energy, and expression.",
@@ -149,8 +154,9 @@ export const yayCouncilLeaders: readonly YayCouncilLeader[] = [
   {
     name: "Shumuel Ofosu-Koranteng",
     image: "/images/council-leaders/shumuel.jpg",
-    width: 772,
-    height: 1000,
+    width: 1290,
+    height: 1538,
+    photoPosition: "center 25%",
     bio: [
       "Shumuel Ofosu-Koranteng serves as Co-Chair of Community Engagement, Health & Philanthropy for NCOGA YAY, where he supports initiatives focused on health equity, community outreach, mentorship, and strengthening connections among Ghanaians across the diaspora.",
       "Born in Ghana and raised in New Jersey, Shumuel is a Physician Associate serving diverse, underserved patient populations in the Baltimore–Washington, D.C. metropolitan area. He completed his undergraduate studies at Rutgers University–Newark and earned his graduate degree from the University of Maryland, Baltimore. His background includes leadership and outreach initiatives through the American Academy of Physician Associates (AAPA). Shumuel brings experience in patient advocacy, healthcare delivery, and community service to NCOGA YAY, with a commitment to expanding access, celebrating Ghanaian heritage, and empowering communities locally and internationally.",
@@ -207,12 +213,12 @@ export const yayCouncilLeaders: readonly YayCouncilLeader[] = [
 export const pillarCouncilLeaders = {
   "internal-public-affairs": [
     "Anna Agbotse, MPA",
+    "Daphne Johnson",
     "Kuukua Abraham",
     "Irene Dwamena-Ansong",
   ],
   education: ["Derrick Dwamena", "Bennet Brown"],
   "public-communications": [
-    "Tizard Ofori Twum Carlton",
     "Getrude Eshun",
     "Michael Ansong",
     "William Oppong",

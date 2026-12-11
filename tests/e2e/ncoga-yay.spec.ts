@@ -168,6 +168,8 @@ test("YAY film plays after cookies are accepted and pauses back to a still", asy
   expect(src).toContain("autoplay=1");
   expect(src).toContain("mute=1");
   expect(src).toContain("playsinline=1");
+  expect(src).toContain("enablejsapi=1");
+  await expect(frame).toHaveAttribute("allow", /autoplay/);
   await page.getByRole("button", { name: "Pause" }).click();
   await expect(frame).toHaveCount(0);
   await expect(page.locator(".ncoga-yay-film-still")).toBeVisible();
@@ -192,14 +194,14 @@ test("a council card opens and closes without inventing a biography", async ({
 }) => {
   await page.goto("/ncoga-yay");
   const card = page.getByRole("button", { name: "Anna Agbotse, MPA Bio" });
-  await expect(card.locator("img")).toHaveAttribute("src", /Anna-agbotse/);
+  await expect(card.locator("img")).toHaveAttribute("src", /anna-agbotse/);
   await card.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await expect(
     dialog.getByRole("heading", { name: "Anna Agbotse, MPA" }),
   ).toBeVisible();
-  await expect(dialog.locator("img")).toHaveAttribute("src", /Anna-agbotse/);
+  await expect(dialog.locator("img")).toHaveAttribute("src", /anna-agbotse/);
   await expect(
     dialog.getByText(
       /Chair of Public Affairs and Co-Chair of Internal Affairs/,
@@ -242,7 +244,11 @@ test("a council card opens and closes without inventing a biography", async ({
   ).toHaveAttribute("src", /kukua/);
   await expect(
     page.getByRole("button", { name: "Getrude Eshun" }).locator("img"),
-  ).toHaveAttribute("src", /Getrude/);
+  ).toHaveAttribute("src", /getrude/);
+  await expect(page.getByText("Tizard Ofori Twum Carlton")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Daphne Johnson Bio" }).locator("img"),
+  ).toHaveAttribute("src", /daphne-johnson/);
   await expect(
     page.getByRole("button", { name: "Bennet Brown" }).locator("img"),
   ).toHaveAttribute("src", /Bennet/);
@@ -354,6 +360,11 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
   await expect(page.getByText(/fiscal calendar/i)).toHaveCount(0);
   await expect(page.locator(".ncoga-hero-wave")).toHaveCount(0);
   await expect(page.locator(".ncoga-supplied-hero img")).toBeVisible();
+  await expect(page.locator(".ncoga-press-lead")).toHaveAttribute(
+    "href",
+    "/press/our-next-steps",
+  );
+  await page.getByRole("button", { name: "Load more news" }).click();
   await expect(page.locator(".ncoga-press-placeholder").first()).toBeVisible();
   const fisherman = page.getByRole("link", {
     name: /The Fisherman: Storytelling/,
@@ -362,10 +373,9 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
   await expect(
     page.getByRole("link", { name: /Restore Ghana/ }),
   ).toHaveAttribute("href", "/press/restore-ghana");
-  await expect(page.locator(".ncoga-press-lead")).toHaveAttribute(
-    "href",
-    "/press/we-are-all-javits-frimpong",
-  );
+  await expect(
+    page.getByRole("link", { name: /We Are All Javits Frimpong/ }),
+  ).toHaveAttribute("href", "/press/we-are-all-javits-frimpong");
 
   await page.goto("/press/we-are-all-javits-frimpong");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
@@ -463,10 +473,12 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
 
   await page.goto("/press/first-general-members-meeting");
   await expect(
-    page.getByRole("link", {
-      name: "Saturday, November 7, 2026 | 12:00 noon–1:00 PM EST",
-    }),
-  ).toHaveAttribute("href", "/ncoga-yay/events");
+    page.getByRole("link", { name: "Watch on YouTube" }),
+  ).toHaveAttribute("href", "https://youtu.be/BwCKNCsvpW0");
+  await expect(page.locator("iframe")).toHaveAttribute(
+    "src",
+    /youtube-nocookie\.com\/embed\/BwCKNCsvpW0/,
+  );
   await expect(page.locator('a[href*="zoom.us"]')).toHaveCount(0);
 
   await page.goto("/events");
@@ -508,8 +520,19 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
   await expect(page.getByText("Via Zoom")).toHaveCount(2);
   await expect(page.locator("img[alt*='Council Leaders']")).toBeVisible();
   await expect(page.locator("img[alt*='First General Meeting']")).toBeVisible();
-  await expect(page.getByText("Meeting details coming soon.")).toHaveCount(5);
-  await expect(page.getByText("Coming Soon", { exact: true })).toHaveCount(5);
+  await expect(
+    page.getByRole("link", {
+      name: "Read the reflection and watch the recording",
+    }),
+  ).toHaveAttribute("href", "/press/first-general-members-meeting");
+  await expect(
+    page.getByText(
+      "The time and place will be posted when the pillar sets them.",
+    ),
+  ).toHaveCount(5);
+  await expect(page.getByText("Date to follow", { exact: true })).toHaveCount(
+    5,
+  );
   await expect(page.getByText("October 2026")).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "Visit Education Pillar" }),
@@ -589,7 +612,11 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
       name: "Community Engagement, Health & Philanthropy Pillar Meeting",
     }),
   ).toHaveAttribute("href", "/ncoga-yay/events");
-  await expect(page.getByText("Meeting details coming soon.")).toBeVisible();
+  await expect(
+    page.getByText(
+      "The time and place will be posted when the pillar sets them.",
+    ),
+  ).toBeVisible();
   await expect(page.getByRole("button", { name: "Mabel Adu" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Martina Antwi" })).toHaveCount(
     0,

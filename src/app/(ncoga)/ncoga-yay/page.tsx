@@ -242,7 +242,6 @@ export default function NcogaYayPage() {
           <h2 id="yay-council-title" className="ncoga-heading">
             NCOGA YAY council leaders
           </h2>
-          <p>A biography is included where one has been published.</p>
           <div data-ncoga-reveal>
             <NcogaYayCouncil />
           </div>

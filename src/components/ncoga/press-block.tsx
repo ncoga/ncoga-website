@@ -149,6 +149,27 @@ export function PressBlockView({ block }: { block: PressBlock }) {
           ))}
         </div>
       );
+    case "video":
+      return (
+        <figure className="ncoga-article-video">
+          <div className="ncoga-article-video-frame">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${block.youtubeId}`}
+              title={block.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+          <figcaption>
+            <a href={block.href} target="_blank" rel="noopener noreferrer">
+              {block.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </figcaption>
+        </figure>
+      );
     default: {
       const exhaustive: never = block;
       return exhaustive;

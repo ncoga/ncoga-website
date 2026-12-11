@@ -1,6 +1,5 @@
 import {
   ambassadorApplicationUrl,
-  generalMembersMeetingWhen,
   infiniteVisionUrl,
   restoreGhanaUrl,
   yayMembershipUrl,
@@ -45,6 +44,13 @@ export type PressBlock =
   | { kind: "signoff"; lines: readonly string[] }
   | { kind: "actions"; actions: readonly PressAction[] }
   | {
+      kind: "video";
+      youtubeId: string;
+      title: string;
+      href: string;
+      label: string;
+    }
+  | {
       kind: "figure";
       figure: PressImage;
       placement: "wide" | "left" | "right" | "inset";
@@ -63,7 +69,12 @@ export type PressArticle = {
   blocks: readonly PressBlock[];
 };
 
-const imageComing = "Image coming";
+function placeholder(
+  tone: PressPlaceholder["tone"],
+  label: string,
+): PressPlaceholder {
+  return { kind: "placeholder", tone, label };
+}
 
 const restoreBanner: PressImage = {
   kind: "image",
@@ -193,6 +204,14 @@ const javitsFundraiser: PressImage = {
   height: 1920,
 };
 
+const nextStepsGraphic: PressImage = {
+  kind: "image",
+  src: "/images/our-next-steps.jpg",
+  alt: "Our Next Steps 2027. Moving NCOGA YAY Forward, from the first General Body Meeting to the 2027 outlook. Pillar initiatives, organization-wide programs, and member engagement.",
+  width: 1254,
+  height: 1254,
+};
+
 const meetingPoster: PressImage = {
   kind: "image",
   src: "/images/ncoga-yay-first-general-meeting-poster.png",
@@ -200,10 +219,6 @@ const meetingPoster: PressImage = {
   width: 1122,
   height: 1402,
 };
-
-function placeholder(tone: PressPlaceholder["tone"]): PressPlaceholder {
-  return { kind: "placeholder", tone, label: imageComing };
-}
 
 export const pressArticles = [
   {
@@ -694,8 +709,8 @@ export const pressArticles = [
     linkLabel: "Read the direction",
     description:
       "NCOGA YAY Council Leadership describes how members, pillars, and organization-wide programs will work in 2026–2027.",
-    indexFigure: placeholder("heritage"),
-    heroFigure: placeholder("heritage"),
+    indexFigure: placeholder("heritage", "From the council"),
+    heroFigure: placeholder("heritage", "From the council"),
     blocks: [
       {
         kind: "paragraph",
@@ -866,55 +881,278 @@ export const pressArticles = [
     ],
   },
   {
-    slug: "first-general-members-meeting",
-    title: "Our First General Members Meeting",
-    kicker: "Member update",
-    when: generalMembersMeetingWhen,
-    dek: "Council Leadership and NCOGA YAY members meet via Zoom on Saturday, November 7, 2026, from 12:00 noon to 1:00 PM EST.",
-    linkLabel: "Save the date",
+    slug: "our-next-steps",
+    title: "Our Next Steps: Moving NCOGA YAY Forward",
+    kicker: "Organizational update",
+    when: "December 2026",
+    dek: "From our historic first General Body Meeting to what comes next in 2027.",
+    linkLabel: "Read the next steps",
     description:
-      "NCOGA YAY’s first general members meeting is Saturday, November 7, 2026, from 12:00 noon to 1:00 PM EST, via Zoom.",
-    indexFigure: meetingPoster,
-    heroFigure: meetingPoster,
+      "NCOGA YAY shares what comes after the first General Body Meeting: pillar initiatives, organization-wide programs, and how members can take part in 2027.",
+    indexFigure: nextStepsGraphic,
+    heroFigure: nextStepsGraphic,
     blocks: [
       {
         kind: "paragraph",
-        text: "NCOGA YAY members will gather for our First General Members Meeting to hear organizational updates, connect with leadership, learn what’s happening across our pillars, and get a closer look at what’s ahead.",
+        text: "What does the next chapter of NCOGA YAY look like, and what will it mean for our members?",
       },
       {
         kind: "paragraph",
-        text: "Join Council Leadership and fellow NCOGA YAY members as we officially come together as one community.",
+        text: "Throughout 2026, NCOGA YAY Council Leadership has worked to establish the organizational structure, leadership responsibilities, partnerships, and initiatives that will shape the next phase. As we prepare for 2027, we are beginning to share more of what that work will look like in practice.",
       },
-      { kind: "heading", text: "What to Expect" },
       {
-        kind: "list",
+        kind: "themes",
         items: [
-          "Meet Council Leadership",
-          "Connect with the NCOGA YAY community",
-          "Learn about our five pillars",
-          "Hear organizational updates",
-          "Explore partnerships and member opportunities",
-          "Preview our 2027 direction",
+          {
+            year: "2026",
+            marks: "Refocus • Align • Build • Prepare",
+            body: "The year has been spent establishing structure, responsibilities, partnerships, and initiatives.",
+          },
+          {
+            year: "2027",
+            marks: "Activate • Connect • Execute • Expand",
+            body: "The next chapter turns that preparation into programs members can join.",
+          },
         ],
       },
       {
-        kind: "quote",
-        text: "Your membership is where the connection begins. Your participation is what builds the community.",
+        kind: "paragraph",
+        text: "Our direction is built around two complementary experiences. Pillar-led initiatives provide focused opportunities based on members’ interests. Organization-wide programs bring multiple pillars together to serve the broader community.",
       },
       {
         kind: "paragraph",
-        text: "The meeting is for NCOGA YAY members. It is virtual via Zoom. A meeting link is not published on this page.",
+        text: "Together, the 2027 plans outline 11 pillar-led initiatives and seven organization-wide initiatives. These are working plans. Certain dates, formats, and program details are still being developed.",
+      },
+      { kind: "heading", text: "A historic first" },
+      {
+        kind: "paragraph",
+        text: "On November 7, 2026, NCOGA YAY held its first General Body Meeting, bringing Council Leadership and members together as one community.",
+      },
+      {
+        kind: "paragraph",
+        text: "Members had the opportunity to meet Council Leaders, learn about the five pillars, hear organizational updates, explore developing partnerships and opportunities, and receive a preview of the direction for 2027. The meeting was the beginning of a more connected membership experience, where members can become familiar with the people leading their pillars and begin identifying opportunities that reflect their interests.",
+      },
+      {
+        kind: "paragraph",
+        text: "Not everyone was able to attend. The full meeting recording is available, and a reflection on the meeting sits with it. Meeting minutes and organizational records will also be kept on the Internal & Public Affairs pillar page, so members have one place to revisit important discussions and updates.",
       },
       {
         kind: "actions",
         actions: [
           {
-            href: yayEventsPath,
-            label: generalMembersMeetingWhen,
+            href: "/press/first-general-members-meeting",
+            label: "Read the meeting reflection",
+            external: false,
+            variant: "outline",
+          },
+          {
+            href: "https://youtu.be/BwCKNCsvpW0",
+            label: "Watch the November 7 recording",
+            external: true,
+            variant: "outline",
+          },
+        ],
+      },
+      { kind: "heading", text: "Opportunities through our pillars" },
+      {
+        kind: "paragraph",
+        text: "Each pillar is developing initiatives that reflect its area of responsibility and the interests of the members it serves.",
+      },
+      {
+        kind: "paragraph",
+        text: "Education is developing the NCOGA YAY Scholarship Compass, a website-based scholarship search resource intended to help Ghanaian diaspora youth explore U.S. educational opportunities from bachelor’s through doctoral studies.",
+      },
+      {
+        kind: "paragraph",
+        text: "Networking & Career Growth is preparing quarterly Industry Roundtables, connecting members with professionals across different fields, alongside a proposed Resume Review Window offering recruiter feedback.",
+      },
+      {
+        kind: "paragraph",
+        text: "Internal Affairs is focusing on organizational accessibility and communication, including NCOGA YAY Leader Chats, which will introduce members to the individuals helping lead the organization.",
+      },
+      {
+        kind: "paragraph",
+        text: "Public Affairs is developing Partnership & Support Pathways, creating a more consistent process for evaluating external opportunities, connecting them with the appropriate pillars, and maintaining meaningful institutional relationships.",
+      },
+      {
+        kind: "paragraph",
+        text: "Public Communications will continue strengthening the website, social media, storytelling, and educational content through Diaspora Communications & Education. The pillar is also developing Sudden Pop-Outs, spontaneous social and fundraising experiences that bring members together.",
+      },
+      {
+        kind: "paragraph",
+        text: "Community Engagement, Health & Philanthropy is developing three focused areas: community health and wellness, financial literacy and economic empowerment, and community outreach and philanthropy. Planned activities include health screenings, educational workshops, donation drives, and volunteer opportunities.",
+      },
+      {
+        kind: "paragraph",
+        text: "These initiatives give members different ways to participate, whether they are interested in learning, professional development, service, community connection, or organizational engagement. Pillar pages name the Council Leaders, the priorities, and the guides for this work.",
+      },
+      { kind: "heading", text: "Seven organization-wide initiatives" },
+      {
+        kind: "paragraph",
+        text: "Beyond individual pillar experiences, NCOGA YAY is developing seven initiatives that will require collaboration across the organization.",
+      },
+      {
+        kind: "list",
+        items: [
+          "Mission 50,000: an opt-in interactive digital map intended to showcase Ghanaian diaspora talent and contributions across U.S. states and worldwide. The name represents the initiative’s identity, not a required participation target.",
+          "Glass Networking & Awards Night: a networking and recognition experience designed to encourage more intentional professional introductions and celebrate achievements, initially targeted for August 2027.",
+          "Annual Fundraising Gala: the first gala is being planned for August 2027 in New Jersey, with contributions from all pillars through a coordinated planning committee.",
+          "NCOGA YAY Ambassador Program: a structured experience to support ambassadors with onboarding, engagement, representation, and connecting others to NCOGA YAY opportunities.",
+          "Well-Being Package: a practical resource package being developed particularly for students and young Ghanaians newly arriving in the United States.",
+          "Community Beach Day: an outdoor gathering intended to create opportunities for members to meet, relax, and build community.",
+          "Infinite Vision / Restore Ghana Partnership: continued collaboration to connect members with opportunities to learn about and potentially participate in work related to Ghana’s environmental and community priorities.",
+        ],
+      },
+      {
+        kind: "paragraph",
+        text: "Some opportunities will support education and careers. Others will focus on community, recognition, representation, practical resources, and shared experiences. The goal is to create more than a calendar of events. It is to build different pathways through which members can find opportunities that are meaningful to them.",
+      },
+      { kind: "heading", text: "Your pillar meetings are next" },
+      {
+        kind: "paragraph",
+        text: "Following the first General Body Meeting, the next step is bringing members together within their respective pillars. Members should look for an email from NCOGA YAY with information about their upcoming pillar-focused meeting.",
+      },
+      {
+        kind: "paragraph",
+        text: "These gatherings are a place to meet Council Leaders, learn more about proposed initiatives, ask questions, share interests, and discuss how members can contribute. You do not need to have everything figured out before attending. The meetings are also a way for leaders to understand the people who make up their pillar communities.",
+      },
+      { kind: "heading", text: "Staying informed" },
+      {
+        kind: "paragraph",
+        text: "As NCOGA YAY grows, members should be able to follow organizational developments even when they cannot attend every meeting. The first General Body Meeting recording can be watched at any time. The Internal & Public Affairs pillar page will hold meeting minutes and organizational records. Members can also follow organizational communications, explore upcoming events, and stay connected through official channels.",
+      },
+      {
+        kind: "quote",
+        text: "They are starting points for collaboration.",
+      },
+      {
+        kind: "paragraph",
+        text: "The 2027 outlook is ambitious, and the initiatives outlined here are not finished plans presented to members without their involvement. As pillars begin meeting, there will be opportunities to understand what members need, identify where their skills and interests align, and shape initiatives into experiences that are practical, accessible, and meaningful.",
+      },
+      {
+        kind: "paragraph",
+        text: "Some members may want to help organize programs. Others may be interested in participating, volunteering, sharing expertise, connecting us with partners, or simply staying informed until the right opportunity comes along. Each of those forms of participation has value.",
+      },
+      {
+        kind: "paragraph",
+        text: "2026 was about preparing the foundation. In 2027, we look forward to seeing what our members help us build upon it.",
+      },
+      {
+        kind: "quote",
+        text: "Different interests. Shared opportunities. One growing Ghanaian diaspora community.",
+      },
+      {
+        kind: "signoff",
+        lines: ["Your Honorable Council Leaders", "NCOGA Young Adult & Youth"],
+      },
+      {
+        kind: "actions",
+        actions: [
+          {
+            href: "/ncoga-yay/pillars/internal-public-affairs",
+            label: "Internal & Public Affairs",
+            external: false,
+            variant: "outline",
+          },
+          {
+            href: "/ncoga-yay",
+            label: "Explore NCOGA YAY",
             external: false,
             variant: "outline",
           },
         ],
+      },
+    ],
+  },
+  {
+    slug: "diaspora-conversation",
+    title: "A Diaspora Conversation with Dr. Grace, Getrude, and Michael",
+    kicker: "Event highlight",
+    when: "2026",
+    dek: "A conversation on diaspora experience, storytelling, cultural identity, and staying connected to heritage.",
+    linkLabel: "Read the conversation",
+    description:
+      "Dr. Grace, Getrude, and Michael from Public Communications discuss diaspora experience, storytelling, cultural identity, Aska’s artwork, and staying connected to heritage.",
+    indexFigure: placeholder("sand", "A conversation"),
+    heroFigure: placeholder("heritage", "A conversation"),
+    blocks: [
+      {
+        kind: "paragraph",
+        text: "Public Communications recently brought Dr. Grace, Getrude, and Michael together for a conversation with members of the diaspora.",
+      },
+      {
+        kind: "paragraph",
+        text: "The conversation explored diaspora experiences, storytelling, cultural identity, Aska’s artwork, and the sacrifices involved in moving forward while remaining connected to our heritage.",
+      },
+      {
+        kind: "actions",
+        actions: [
+          {
+            href: "#",
+            label: "Watch the full recording",
+            external: false,
+            variant: "outline",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "first-general-members-meeting",
+    title: "Our First General Membership Meeting",
+    kicker: "Member update",
+    when: "Saturday, November 7, 2026",
+    dek: "Council Leadership and members met as one community. The recording is here for anyone who could not attend.",
+    linkLabel: "Watch the meeting",
+    description:
+      "On November 7, 2026, NCOGA YAY held its first general membership meeting. Members met council leaders, heard updates across the five pillars, and previewed 2027.",
+    indexFigure: meetingPoster,
+    heroFigure: meetingPoster,
+    blocks: [
+      {
+        kind: "paragraph",
+        text: "On November 7, 2026, NCOGA YAY held its first General Body Meeting, bringing Council Leadership and members together as one community.",
+      },
+      {
+        kind: "paragraph",
+        text: "It was a milestone in the organization’s development. Members met Council Leaders, learned about the five pillars, heard organizational updates, explored developing partnerships and opportunities, and received a preview of the direction for 2027.",
+      },
+      {
+        kind: "paragraph",
+        text: "The meeting was the beginning of a more connected membership experience, where members can become familiar with the people leading their pillars and begin identifying opportunities that reflect their interests.",
+      },
+      { kind: "heading", text: "What the meeting opened" },
+      {
+        kind: "list",
+        items: [
+          "A first gathering of Council Leadership and members as one community",
+          "Time to meet the Council Leaders guiding the pillars",
+          "An introduction to the five pillars",
+          "Organizational updates from Council Leadership",
+          "A look at partnerships and opportunities still being developed",
+          "A preview of NCOGA YAY’s direction for 2027",
+        ],
+      },
+      {
+        kind: "paragraph",
+        text: "Not everyone was able to attend. The full recording is available so members can watch it when they are ready.",
+      },
+      {
+        kind: "video",
+        youtubeId: "BwCKNCsvpW0",
+        title:
+          "Recording of the NCOGA YAY first general membership meeting, November 7, 2026",
+        href: "https://youtu.be/BwCKNCsvpW0",
+        label: "Watch on YouTube",
+      },
+      { kind: "heading", text: "What comes next" },
+      {
+        kind: "paragraph",
+        text: "The next step is bringing members together within their pillars. Members should look for an email from NCOGA YAY with information about their upcoming pillar meeting.",
+      },
+      {
+        kind: "paragraph",
+        text: "Those gatherings are a place to meet Council Leaders, learn more about proposed initiatives, ask questions, share interests, and talk about how to take part. You do not need to have everything figured out before attending. The meetings are also a way for leaders to understand the people in their pillar communities.",
       },
     ],
   },

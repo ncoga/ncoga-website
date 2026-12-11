@@ -1,5 +1,15 @@
 # Project progress
 
+## 2026-12-10 — YAY hero film in WebKit and Firefox
+
+**Completed locally:** The hero film no longer uses a CSS transform on the YouTube iframe. The page allows that embed to autoplay, and the player is muted and started when it is ready. The smoke test checks the embed and the pause control, and does not wait for YouTube to deliver media.
+
+## 2026-12-10 — Portraits, 2027 guides, and editorial updates
+
+**Completed locally:** New portraits for Anna Agbotse, Getrude Eshun, and Shumuel Ofosu-Koranteng. Daphne Johnson replaces Tizard Ofori Twum Carlton, with her supplied biography as Co-Chair of Internal Affairs. Published biographies already matched the updated sheet. Pillar pages and Our Programs link to the 2027 initiative PDFs. Press leads with Our Next Steps, the 2027 horizon, and the November 7 meeting, and keeps earlier stories behind Load more news. Stories without a photograph use the site’s Kente-strip and Adinkrahene studies. The diaspora conversation keeps a placeholder recording link. The November 7 meeting is a reflection with the YouTube recording and is listed with past events. Council pages no longer carry the biography note, and the footer no longer credits a maker.
+
+**Checked:** Phone and desktop layouts for the new portraits, Daphne Johnson’s biography, a pillar download with keyboard and reduced motion, the articles, the YouTube embed, and the events list. Chromium end-to-end tests passed against the production build before the press reorder.
+
 ## 2026-10-29 — Announcement timing and Irene’s name
 
 **Completed locally:** The meeting announcement waits five seconds after a page loads, or three seconds after the first click, key press, or scroll. Irene’s public name is Irene Dwamena-Ansong.
