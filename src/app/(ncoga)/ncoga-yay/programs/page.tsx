@@ -1,12 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { InitiativeDownload } from "@/components/ncoga/initiative-download";
 import { NcogaSuppliedHero } from "@/components/ncoga/ncoga-page-hero";
+import { SmoothSectionLink } from "@/components/ncoga/smooth-section-link";
 import { Button } from "@/components/ui/button";
+import {
+  allPillarInitiatives,
+  allPillarInitiativesBody,
+} from "@/content/yay-initiatives";
 import { yayPillars } from "@/content/yay-pillars";
 import {
   ambassadorApplicationUrl,
   ambassadorProgram,
+  explore2027,
   mission50000,
   partnerIntro,
   programsIntro,
@@ -54,16 +61,6 @@ export default function NcogaYayProgramsPage() {
             ))}
           </div>
           <div className="ncoga-program-list">
-            <article className="ncoga-program">
-              <div>
-                <h2>{mission50000.title}</h2>
-                <p className="ncoga-lead">{mission50000.line}</p>
-                <p className="ncoga-editorial-kicker">{mission50000.when}</p>
-                {mission50000.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </article>
             <article
               className="ncoga-program has-figure"
               id="ambassador-program"
@@ -98,6 +95,31 @@ export default function NcogaYayProgramsPage() {
                 </div>
               </div>
             </article>
+            <article className="ncoga-program has-figure">
+              <figure className="ncoga-program-figure">
+                <Image
+                  src="/images/programs-initiatives.PNG"
+                  alt="NCOGA YAY 2027 Programs and Initiatives. Pillar initiatives for Education, Community Engagement, Health and Philanthropy, Public Communications, Internal and Public Affairs, and Networking and Career Growth. Organization-wide focus on membership engagement and growth, ambassador program activation, and organizational sustainability and strategic development."
+                  width={1206}
+                  height={1305}
+                  sizes="(max-width: 800px) 100vw, 42vw"
+                />
+              </figure>
+              <div>
+                <h2>{explore2027.title}</h2>
+                {explore2027.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                <p className="ncoga-editorial-kicker">{explore2027.marks}</p>
+                <div className="ncoga-actions">
+                  <Button asChild>
+                    <SmoothSectionLink href="#programs-ahead">
+                      {explore2027.action}
+                    </SmoothSectionLink>
+                  </Button>
+                </div>
+              </div>
+            </article>
             <article className="ncoga-program">
               <div>
                 <h2>{weDey.title}</h2>
@@ -109,7 +131,43 @@ export default function NcogaYayProgramsPage() {
                 <p className="ncoga-editorial-kicker">{weDey.marks}</p>
               </div>
             </article>
+            <article className="ncoga-program">
+              <div>
+                <h2>{mission50000.title}</h2>
+                <p className="ncoga-lead">{mission50000.line}</p>
+                <p className="ncoga-editorial-kicker">{mission50000.when}</p>
+                {mission50000.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </article>
           </div>
+        </div>
+      </section>
+
+      <section
+        className="ncoga-section ncoga-editorial ncoga-ahead is-heritage"
+        aria-labelledby="programs-ahead"
+      >
+        <div className="ncoga-container ncoga-ahead-inner has-flyer">
+          <div>
+            <span className="ncoga-eyebrow">Through December 2027</span>
+            <h2 id="programs-ahead" className="ncoga-heading" tabIndex={-1}>
+              What&apos;s ahead in 2027?
+            </h2>
+            <p>{allPillarInitiativesBody}</p>
+            <InitiativeDownload {...allPillarInitiatives} variant="button" />
+          </div>
+          <figure className="ncoga-ahead-flyer">
+            <Image
+              src={allPillarInitiatives.preview.src}
+              alt={allPillarInitiatives.preview.alt}
+              width={allPillarInitiatives.preview.width}
+              height={allPillarInitiatives.preview.height}
+              sizes="(max-width: 800px) 100vw, 420px"
+            />
+            <figcaption>{allPillarInitiatives.document}</figcaption>
+          </figure>
         </div>
       </section>
 

@@ -861,11 +861,6 @@
   color: #e3eae4;
   font-size: 0.76rem;
 }
-.ncoga-footer-credit a {
-  color: var(--ncoga-gold);
-  font-weight: 700;
-  text-underline-offset: 3px;
-}
 
 /* Phase 3 parent homepage */
 .ncoga-home-hero {
@@ -1568,9 +1563,25 @@
   padding-bottom: 8px;
 }
 .ncoga-contact-intro .ncoga-lead {
-  max-width: 40ch;
-  margin: 0 0 50px;
+  max-width: 42ch;
+  margin: 0 0 14px;
   color: var(--ncoga-ivory);
+}
+.ncoga-contact-mark {
+  color: var(--ncoga-gold);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ncoga-contact-note {
+  max-width: 42ch;
+  margin: 0 0 36px;
+  color: var(--ncoga-ivory);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.ncoga-contact-note:focus {
+  outline: 3px solid var(--ncoga-gold);
+  outline-offset: 4px;
 }
 .ncoga-contact-mail-label {
   display: block;
@@ -1752,6 +1763,215 @@
 .ncoga-pillar-follow .ncoga-actions {
   margin-top: 8px;
 }
+.ncoga-ahead {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+.ncoga-ahead-inner {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+.ncoga-ahead .ncoga-eyebrow {
+  color: var(--ncoga-gold);
+}
+.ncoga-ahead .ncoga-eyebrow::before {
+  background: var(--ncoga-gold);
+}
+.ncoga-ahead h2 {
+  max-width: 16ch;
+  margin: 10px 0 12px;
+  scroll-margin-top: 96px;
+}
+.ncoga-ahead h2:focus {
+  outline: 3px solid var(--ncoga-gold);
+  outline-offset: 4px;
+}
+.ncoga-ahead-stack {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+}
+.ncoga-ahead p {
+  max-width: 62ch;
+  margin: 0;
+}
+.ncoga-guide-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 8px;
+}
+.ncoga-guide-wrap {
+  width: min(100%, 340px);
+}
+.ncoga-guide-wrap.is-button {
+  width: auto;
+  max-width: 100%;
+  margin-top: 22px;
+}
+.ncoga-guide,
+.ncoga-guide-button {
+  display: grid;
+  gap: 14px;
+  color: var(--ncoga-ink);
+  text-decoration: none;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ncoga-guide {
+  padding: 12px 12px 16px;
+  border-radius: 12px;
+  background: var(--ncoga-ivory);
+}
+.ncoga-guide-button {
+  justify-items: start;
+  width: min(100%, 360px);
+  padding: 16px 16px 14px;
+  border-radius: 12px;
+  background: var(--ncoga-ivory);
+}
+.ncoga-guide:active,
+.ncoga-guide-button:active {
+  transform: scale(0.97);
+}
+.ncoga-guide-sheet {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 2;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 7px 7px 0 var(--ncoga-gold);
+}
+.ncoga-guide-sheet img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  background: #fff;
+  transform: rotate(-1.2deg) scale(1.08);
+  transform-origin: center 20%;
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ncoga-guide-copy {
+  display: grid;
+  gap: 2px;
+  padding-inline: 4px;
+}
+.ncoga-guide-pillar {
+  font-family: var(--ncoga-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.ncoga-guide-document {
+  color: #49534c;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.ncoga-guide-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-inline: 4px;
+  padding: 8px 14px 8px 16px;
+  border-radius: 8px;
+  background: var(--ncoga-heritage);
+  color: var(--ncoga-ivory);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.ncoga-guide-button .ncoga-guide-action {
+  width: 100%;
+  margin-inline: 0;
+}
+.ncoga-download-labels {
+  display: grid;
+}
+.ncoga-download-labels > span {
+  grid-area: 1 / 1;
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ncoga-download-labels > span:not(.is-current) {
+  opacity: 0;
+}
+.ncoga-guide-chevron {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--ncoga-gold);
+  border-bottom: 2px solid var(--ncoga-gold);
+  transform: rotate(-45deg);
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ncoga-ahead-flyer {
+  margin: 0;
+  padding: 12px 20px 14px 12px;
+  border-radius: 12px;
+  background: var(--ncoga-ivory);
+  color: var(--ncoga-ink);
+}
+.ncoga-ahead-flyer img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 8px 8px 0 var(--ncoga-gold);
+}
+.ncoga-ahead-flyer figcaption {
+  margin: 12px 4px 0;
+  color: var(--ncoga-ink);
+  font-family: var(--ncoga-serif);
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+@media (min-width: 800px) {
+  .ncoga-ahead-inner.has-flyer {
+    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.78fr);
+    align-items: center;
+    column-gap: clamp(32px, 5vw, 72px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ncoga-guide:hover .ncoga-guide-sheet img,
+  .ncoga-guide:focus-visible .ncoga-guide-sheet img {
+    transform: rotate(0deg) translateY(-4px);
+  }
+  .ncoga-guide:hover .ncoga-guide-chevron,
+  .ncoga-guide:focus-visible .ncoga-guide-chevron,
+  .ncoga-guide-button:hover .ncoga-guide-chevron,
+  .ncoga-guide-button:focus-visible .ncoga-guide-chevron {
+    transform: rotate(-45deg) translate(3px, 3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ncoga-guide,
+  .ncoga-guide-button,
+  .ncoga-guide-sheet img,
+  .ncoga-guide-chevron,
+  .ncoga-download-labels > span {
+    transition: none;
+  }
+  .ncoga-guide-sheet img,
+  .ncoga-guide:hover .ncoga-guide-sheet img,
+  .ncoga-guide:focus-visible .ncoga-guide-sheet img,
+  .ncoga-guide:active,
+  .ncoga-guide-button:active {
+    transform: none;
+  }
+  .ncoga-guide-chevron,
+  .ncoga-guide:hover .ncoga-guide-chevron,
+  .ncoga-guide-button:hover .ncoga-guide-chevron {
+    transform: rotate(-45deg);
+  }
+}
 .ncoga-editorial {
   background: #fff;
 }
@@ -1774,6 +1994,13 @@
   color: #fff;
   white-space: normal;
   text-align: center;
+}
+@media (max-width: 640px) {
+  .ncoga-guide-wrap,
+  .ncoga-guide-wrap.is-button,
+  .ncoga-guide-button {
+    width: 100%;
+  }
 }
 .ncoga-editorial [data-slot="button"][data-variant="outline"] {
   color: var(--ncoga-heritage);
@@ -1892,19 +2119,25 @@
   inset: 0;
   pointer-events: none;
 }
-.ncoga-yay-film iframe,
-.ncoga-yay-film-still {
+.ncoga-yay-film-frame {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 177.78vh;
-  height: 56.25vw;
-  min-width: 100%;
-  min-height: 100%;
+  width: max(100%, 177.78vh);
+  height: max(100%, 56.25vw);
+  transform: translate(-50%, -50%) scale(1.14);
+}
+.ncoga-yay-film iframe,
+.ncoga-yay-film-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border: 0;
   pointer-events: none;
-  transform: translate(-50%, -50%);
-  background: var(--ncoga-heritage);
+}
+.ncoga-yay-film[data-awaiting-playback] iframe {
+  pointer-events: auto;
 }
 .ncoga-yay-film-control {
   position: absolute;
@@ -2184,12 +2417,31 @@
   object-fit: cover;
   object-position: center 8%;
 }
+.ncoga-yay-leader-id {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
 .ncoga-yay-leader-name {
   min-height: 2.5em;
   padding: 0 16px;
   font-family: var(--ncoga-serif);
   font-size: 1.2rem;
   line-height: 1.25;
+}
+.ncoga-yay-leader-role,
+.ncoga-yay-leader-dialog-role {
+  margin: 0;
+  padding: 0 16px;
+  color: var(--ncoga-heritage);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.ncoga-yay-leader-dialog-role {
+  padding: 8px 0 0;
 }
 .ncoga-yay-leader-bio {
   display: inline-flex;
@@ -2423,12 +2675,17 @@
   height: auto;
 }
 .ncoga-press-placeholder {
+  position: relative;
   display: grid;
   align-items: end;
   height: 220px;
   margin: 0;
   padding: 22px;
-  background: var(--ncoga-heritage);
+  overflow: hidden;
+  background-color: var(--ncoga-heritage);
+  background-image: url("/motifs/kente-strip-rhythm-on-heritage.svg");
+  background-repeat: repeat;
+  background-size: 144px 144px;
   color: var(--ncoga-ivory);
 }
 .ncoga-article .ncoga-press-placeholder {
@@ -2437,8 +2694,22 @@
 }
 .ncoga-press-placeholder[data-tone="sand"] {
   border: 1px solid var(--ncoga-stone);
-  background: var(--ncoga-sand);
+  background-color: var(--ncoga-sand);
+  background-image:
+    url("/motifs/adinkrahene-rings-field.svg"),
+    url("/motifs/kente-strip-rhythm.svg");
+  background-repeat: no-repeat, repeat;
+  background-position: center, center;
+  background-size:
+    168px 168px,
+    144px 144px;
   color: var(--ncoga-heritage);
+}
+.ncoga-press-more-action {
+  display: flex;
+  justify-content: center;
+  margin-top: calc(-1 * clamp(28px, 4vw, 56px));
+  margin-bottom: clamp(56px, 7vw, 96px);
 }
 .ncoga-press-placeholder span {
   max-width: 12ch;
@@ -2564,6 +2835,26 @@
 }
 .ncoga-article-body > * + * {
   margin-top: 16px;
+}
+.ncoga-article-video {
+  margin: 28px 0 8px;
+}
+.ncoga-article-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ncoga-heritage);
+}
+.ncoga-article-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ncoga-article-video figcaption {
+  margin-top: 12px;
 }
 .ncoga-article-body > * + h2 {
   margin-top: 28px;
@@ -2697,6 +2988,39 @@
 }
 .ncoga-article-list li + li {
   margin-top: 8px;
+}
+.ncoga-pillar-notes {
+  clear: both;
+  margin: 8px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.ncoga-pillar-notes li {
+  padding: 14px 0 14px 16px;
+  border-left: 3px solid var(--ncoga-gold);
+  line-height: 1.6;
+}
+.ncoga-pillar-notes li + li {
+  margin-top: 12px;
+}
+.ncoga-article-body .ncoga-pillar-notes a {
+  display: inline;
+  padding: 0 0.28em;
+  border-radius: 4px;
+  background: var(--ncoga-sand);
+  box-shadow: inset 0 -2px 0 var(--ncoga-gold);
+  color: var(--ncoga-heritage);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ncoga-article-body .ncoga-pillar-notes a:hover {
+    background: var(--ncoga-heritage);
+    color: var(--ncoga-ivory);
+  }
 }
 .ncoga-article-themes {
   display: grid;
@@ -3076,7 +3400,10 @@
     font-size: clamp(3.6rem, 11vw, 5rem);
   }
   .ncoga-contact-intro .ncoga-lead {
-    margin-bottom: 34px;
+    margin-bottom: 12px;
+  }
+  .ncoga-contact-note {
+    margin-bottom: 28px;
   }
   .ncoga-contact-mail {
     font-size: clamp(2.15rem, 8vw, 3.5rem);

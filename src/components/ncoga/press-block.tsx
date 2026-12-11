@@ -113,6 +113,17 @@ export function PressBlockView({ block }: { block: PressBlock }) {
           ))}
         </ul>
       );
+    case "pillarNotes":
+      return (
+        <ul className="ncoga-pillar-notes">
+          {block.items.map((item) => (
+            <li key={item.name}>
+              <Link href={item.href}>{item.name}</Link>{" "}
+              <EditorialText text={item.text} />
+            </li>
+          ))}
+        </ul>
+      );
     case "signoff":
       return (
         <p className="ncoga-article-signoff">
@@ -148,6 +159,27 @@ export function PressBlockView({ block }: { block: PressBlock }) {
             </Button>
           ))}
         </div>
+      );
+    case "video":
+      return (
+        <figure className="ncoga-article-video">
+          <div className="ncoga-article-video-frame">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${block.youtubeId}`}
+              title={block.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+          <figcaption>
+            <a href={block.href} target="_blank" rel="noopener noreferrer">
+              {block.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </figcaption>
+        </figure>
       );
     default: {
       const exhaustive: never = block;

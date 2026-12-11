@@ -1,5 +1,39 @@
 # Project progress
 
+## 2026-12-11 — Browser smoke install ignores the Microsoft apt source
+
+**Completed locally:** CI and the weekly browser workflow remove the runner’s Microsoft apt source before Playwright installs browser dependencies, so a 403 from that source does not fail the job.
+
+## 2026-12-10 — Minutes, press order, Michael’s name, council order, and contact
+
+**Completed locally:** Internal Affairs publishes the November 7 minutes with a cover preview. Pillar meetings say the date will follow. Press leads the second row with the Instagram Live and archives the 2027 horizon story. Michael Dwamena-Ansong is Chair and listed before Getrude on Public Communications. The YAY council grid is alphabetical by first name. Contact addresses Young Adults and Youth and notes a reply in about 48 hours.
+
+## 2026-12-10 — Linked pillar notes, portrait guides, and the 2027 programs section
+
+**Completed locally:** Our Next Steps links each pillar note to its page. Pillar What’s ahead sections show the guide cover in a portrait frame beside the download. Our Programs adds Explore Our 2027 Programs & Initiatives after the Ambassador Program, with the supplied flyer and a button that scrolls to What’s ahead.
+
+## 2026-12-10 — Initiative guide previews and program order
+
+**Completed locally:** Initiative downloads show a cover preview and name the pillar. Mission 50,000 sits under We Dey! on Our Programs. What’s ahead reserves a portrait frame, currently filled by the combined guide cover.
+
+## 2026-12-10 — Dr. Dabrinze, the reel, and the December council meeting
+
+**Completed locally:** The diaspora conversation uses Dr. Dabrinze and links to the Instagram reel. The Council Leaders Internal Meeting uses the December 11 flyer, 6:00 PM EST, and the supplied closeout synopsis. The listing stays upcoming and does not include a Zoom link.
+
+## 2026-12-10 — Diaspora conversation, Anna’s portrait, and Kuukua
+
+**Completed locally:** The diaspora conversation article uses the Our Stories, Our Scars graphic and the flyer’s participants, time, and themes. Aska’s artwork is gone. Watch on Instagram links to the published NCOGA YAY account. Anna Agbotse uses the newer square portrait. Kuukua Abraham is no longer on the council roster or the Internal & Public Affairs pillar.
+
+## 2026-12-10 — YAY hero film in WebKit and Firefox
+
+**Completed locally:** The hero film no longer uses a CSS transform on the YouTube iframe. The page allows that embed to autoplay, and the player is muted and started when it is ready. The smoke test checks the embed and the pause control, and does not wait for YouTube to deliver media.
+
+## 2026-12-10 — Portraits, 2027 guides, and editorial updates
+
+**Completed locally:** New portraits for Anna Agbotse, Getrude Eshun, and Shumuel Ofosu-Koranteng. Daphne Johnson replaces Tizard Ofori Twum Carlton, with her supplied biography as Co-Chair of Internal Affairs. Published biographies already matched the updated sheet. Pillar pages and Our Programs link to the 2027 initiative PDFs. Press leads with Our Next Steps, the 2027 horizon, and the November 7 meeting, and keeps earlier stories behind Load more news. Stories without a photograph use the site’s Kente-strip and Adinkrahene studies. The diaspora conversation keeps a placeholder recording link. The November 7 meeting is a reflection with the YouTube recording and is listed with past events. Council pages no longer carry the biography note, and the footer no longer credits a maker.
+
+**Checked:** Phone and desktop layouts for the new portraits, Daphne Johnson’s biography, a pillar download with keyboard and reduced motion, the articles, the YouTube embed, and the events list. Chromium end-to-end tests passed against the production build before the press reorder.
+
 ## 2026-10-29 — Announcement timing and Irene’s name
 
 **Completed locally:** The meeting announcement waits five seconds after a page loads, or three seconds after the first click, key press, or scroll. Irene’s public name is Irene Dwamena-Ansong.

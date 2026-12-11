@@ -143,18 +143,6 @@ export function NcogaFooter({
               <Link href="/terms">Terms</Link>
             </nav>
           )}
-          <span className="ncoga-footer-credit">
-            Made with <span aria-hidden="true">❤️</span>
-            <span className="sr-only">love</span> by{" "}
-            <a
-              href="https://princeagyeituffour.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Nana
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </span>
         </div>
       </div>
     </footer>

@@ -1,5 +1,71 @@
 # Decision log
 
+## Browser smoke install ignores the Microsoft apt source — 2026-12-11
+
+**Status:** Implemented locally.
+
+**Decision:** The browser workflows remove Microsoft apt source files before Playwright installs system dependencies.
+
+**Reason:** On Ubuntu 26.04 runners, `packages.microsoft.com` sometimes returns 403. That fails `apt-get update` during `playwright install --with-deps`, so the smoke job fails before any test runs. The same commit’s other smoke run installed Chromium and passed.
+
+## Minutes, press order, Michael’s name, council order, and contact — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** Internal & Public Affairs offers the November 7, 2026 general meeting minutes beside a cover preview. Pillar meeting lines say “Date to follow.” On Press & Media, the Instagram Live conversation takes the place of “A Quick Look at the 2027 Horizon,” and that horizon story moves into the archive. Michael Dwamena-Ansong is named Chair of Public Communications and is listed before Getrude Eshun on that pillar. The full NCOGA YAY council grid is alphabetical by first name. The contact page addresses questions about NCOGA Young Adults and Youth and asks for about 48 hours for a reply.
+
+**Reason:** The owner supplied the minutes, the name and role correction, and the requested order and contact wording.
+
+## Linked pillar notes, portrait guides, and the 2027 programs section — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** In “Our Next Steps,” the six pillar paragraphs are gold-ruled notes. Each pillar name is a highlighted link to its page. Internal Affairs and Public Affairs both go to Internal & Public Affairs. Pillar “What’s ahead” sections use the same portrait guide cover beside the download as Our Programs. The supplied 2027 Programs & Initiatives flyer is a section after the Ambassador Program. “View 2027 Initiatives Here” scrolls to What’s ahead on that page, and the scroll is instant when reduced motion is requested.
+
+**Reason:** The owner asked for linked pillar bullets, the portrait treatment on pillar pages, and the new programs section with that flyer and an in-page scroll.
+
+## Initiative guide previews and program order — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** Each 2027 initiative download shows the first page of its own PDF, cropped to the title, with the pillar name on the control. Our Programs places Mission 50,000 after We Dey! Community Beach Day. The What’s ahead section keeps a portrait frame for a flyer; the combined guide cover holds that frame until a separate flyer is supplied.
+
+**Reason:** The owner asked for a preview that shows which guide belongs to which pillar, a more playful download, the Mission 50,000 move, and room for a What’s ahead flyer.
+
+## Dr. Dabrinze, the Instagram reel, and the December council meeting — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** The diaspora conversation refers to Dr. Dabrinze. Watch on Instagram points to `https://www.instagram.com/reel/Dfnzkq1E8g9/`. The share-tracking parameter on the supplied link is omitted. The Council Leaders Internal Meeting listing uses the December 11, 2026 flyer and the owner’s synopsis: Friday, December 11, 2026, 6:00 PM EST, via Zoom, facilitated by Internal Affairs, closed to council leadership, with the 2027 line Activate. Connect. Execute. Expand. No Zoom URL is published.
+
+**Reason:** The owner supplied the preferred name, the recording, the new flyer, and the meeting synopsis.
+
+## Diaspora conversation, Anna’s portrait, and Kuukua — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** The diaspora conversation uses the supplied Instagram Live graphic for Our Stories, Our Scars. The article names Dr. Grace Dabrinze, Getrude Eshun, RN, and moderator Michael Ansong-Dwamena, the Wednesday, November 11, 2026, 6:30 PM EST time, and the themes supplied by the owner. It does not mention Aska’s artwork. The watch link goes to the published NCOGA YAY Instagram, `https://www.instagram.com/ncogayay`, because the flyer says the live was there and a separate recording URL was not supplied. Anna Agbotse’s card uses `anna-agbotse-2.JPEG`. Kuukua Abraham is removed from the council roster and from Internal & Public Affairs.
+
+**Reason:** The owner supplied the event graphic and asked for the conversation to be published without the artwork line, for Kuukua to leave the council page, and for Anna’s newer portrait.
+
+## YAY hero film in WebKit and Firefox — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** The NCOGA YAY hero keeps the muted youtube-nocookie embed. The cover crop sits on a wrapper, not on the iframe. The page policy explicitly allows that frame to autoplay, play encrypted media, and enter fullscreen. Once the player is ready it is muted and told to play, and captions are cleared. The frame can be clicked until playback starts. The visible control hides the film while the embed is showing.
+
+**Reason:** WebKit and Firefox were leaving the hero film stopped. A transformed iframe is a known reason those engines show the frame background instead of the video, and their autoplay rules ignore a player that the page cannot click.
+
+## Council portraits, 2027 guides, and December updates — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** Anna Agbotse, Getrude Eshun, and Shumuel Ofosu-Koranteng use the newly supplied portraits. Tizard Ofori Twum Carlton’s card and biography are removed. Daphne Johnson takes that place on the council and on the Internal & Public Affairs pillar. Her supplied biography names her Co-Chair of Internal Affairs. The other published biographies were compared with `public/pdfs/Updated Bios (All leaders) .md` and already matched, so those sentences stay. Irene’s public name remains Irene Dwamena-Ansong. That markdown file stays untracked. Each pillar page offers its 2026–December 2027 guide. Internal & Public Affairs offers the Internal Affairs guide and the Public Affairs guide. Our Programs offers the combined file. Press & Media publishes “Our Next Steps: Moving NCOGA YAY Forward” from the supplied PDF, including the graphic extracted from that file, and leads the index with that story, the 2027 horizon, and the November 7 meeting. Earlier stories sit behind Load more news. Stories without a photograph use the existing Kente-strip and Adinkrahene studies instead of an “image coming” label. The first general membership meeting is a reflection with the YouTube recording `https://youtu.be/BwCKNCsvpW0`, and the event listing is with past events. Pillar meetings that do not yet have a time say the date will follow. The diaspora conversation is published with the recording link set to `#` until the URL arrives. The article does not add a leadership meeting cadence, because the source says members should look for an email and does not name a recurring interval. The council sections no longer say that a biography is included where one has been published. The footer no longer credits a maker.
+
+**Reason:** The owner supplied new portraits, the updated biographies, Daphne Johnson’s biography, the pillar PDFs, the next-steps article, the November 7 recording, and a summary of the diaspora conversation, then asked for the latest announcements to lead Press & Media.
+
+**Reason:** The owner supplied new portraits, the updated biographies, the pillar PDFs, the next-steps article, the November 7 recording, and a summary of the diaspora conversation.
+
 ## Family support on the Javits Frimpong remembrance — 2026-10-30
 
 **Status:** Implemented locally.

@@ -56,7 +56,7 @@ test("YAY presents its sourced branch identity, statements, and routes", async (
   await expect(page.getByText("Getrude Eshun")).toBeVisible();
   await expect(page.getByText("Shumuel Ofosu-Koranteng")).toBeVisible();
   await expect(page.getByText("Irene Dwamena-Ansong")).toBeVisible();
-  await expect(page.getByText("Kuukua Abraham")).toBeVisible();
+  await expect(page.getByText("Kuukua Abraham")).toHaveCount(0);
   await expect(
     page.locator(".ncoga-yay-join").getByRole("link", {
       name: /Register to be a member/,
@@ -168,6 +168,8 @@ test("YAY film plays after cookies are accepted and pauses back to a still", asy
   expect(src).toContain("autoplay=1");
   expect(src).toContain("mute=1");
   expect(src).toContain("playsinline=1");
+  expect(src).toContain("enablejsapi=1");
+  await expect(frame).toHaveAttribute("allow", /autoplay/);
   await page.getByRole("button", { name: "Pause" }).click();
   await expect(frame).toHaveCount(0);
   await expect(page.locator(".ncoga-yay-film-still")).toBeVisible();
@@ -192,14 +194,14 @@ test("a council card opens and closes without inventing a biography", async ({
 }) => {
   await page.goto("/ncoga-yay");
   const card = page.getByRole("button", { name: "Anna Agbotse, MPA Bio" });
-  await expect(card.locator("img")).toHaveAttribute("src", /Anna-agbotse/);
+  await expect(card.locator("img")).toHaveAttribute("src", /anna-agbotse-2/);
   await card.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await expect(
     dialog.getByRole("heading", { name: "Anna Agbotse, MPA" }),
   ).toBeVisible();
-  await expect(dialog.locator("img")).toHaveAttribute("src", /Anna-agbotse/);
+  await expect(dialog.locator("img")).toHaveAttribute("src", /anna-agbotse/);
   await expect(
     dialog.getByText(
       /Chair of Public Affairs and Co-Chair of Internal Affairs/,
@@ -227,7 +229,7 @@ test("a council card opens and closes without inventing a biography", async ({
   await expect(card).toBeFocused();
 
   await expect(
-    page.getByRole("button", { name: "Michael Ansong" }).locator("img"),
+    page.getByRole("button", { name: "Michael Dwamena-Ansong" }).locator("img"),
   ).toHaveAttribute("src", /Micheal/);
   await expect(
     page.getByRole("button", { name: "Derrick Dwamena" }).locator("img"),
@@ -238,11 +240,15 @@ test("a council card opens and closes without inventing a biography", async ({
       .locator("img"),
   ).toHaveAttribute("src", /shumuel/);
   await expect(
-    page.getByRole("button", { name: "Kuukua Abraham" }).locator("img"),
-  ).toHaveAttribute("src", /kukua/);
+    page.getByRole("button", { name: "Kuukua Abraham" }),
+  ).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Getrude Eshun" }).locator("img"),
-  ).toHaveAttribute("src", /Getrude/);
+  ).toHaveAttribute("src", /getrude/);
+  await expect(page.getByText("Tizard Ofori Twum Carlton")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Daphne Johnson Bio" }).locator("img"),
+  ).toHaveAttribute("src", /daphne-johnson/);
   await expect(
     page.getByRole("button", { name: "Bennet Brown" }).locator("img"),
   ).toHaveAttribute("src", /Bennet/);
@@ -354,6 +360,46 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
   await expect(page.getByText(/fiscal calendar/i)).toHaveCount(0);
   await expect(page.locator(".ncoga-hero-wave")).toHaveCount(0);
   await expect(page.locator(".ncoga-supplied-hero img")).toBeVisible();
+  await expect(page.locator(".ncoga-press-lead")).toHaveAttribute(
+    "href",
+    "/press/our-next-steps",
+  );
+  await page.goto("/press/our-next-steps");
+  await expect(
+    page.getByRole("heading", { name: "Opportunities through our pillars" }),
+  ).toBeVisible();
+  const pillarNotes: Array<[string, string]> = [
+    ["Education", "/ncoga-yay/pillars/education"],
+    [
+      "Networking & Career Growth",
+      "/ncoga-yay/pillars/networking-career-growth",
+    ],
+    ["Internal Affairs", "/ncoga-yay/pillars/internal-public-affairs"],
+    ["Public Affairs", "/ncoga-yay/pillars/internal-public-affairs"],
+    ["Public Communications", "/ncoga-yay/pillars/public-communications"],
+    [
+      "Community Engagement, Health & Philanthropy",
+      "/ncoga-yay/pillars/community-health-philanthropy",
+    ],
+  ];
+  for (const [name, href] of pillarNotes) {
+    await expect(
+      page
+        .locator(".ncoga-pillar-notes")
+        .getByRole("link", { name, exact: true }),
+    ).toHaveAttribute("href", href);
+  }
+  await page.goto("/press");
+  await expect(
+    page.getByRole("link", {
+      name: /A Diaspora Conversation with Dr. Dabrinze, Getrude, and Michael/,
+    }),
+  ).toBeVisible();
+  await expect(page.locator('a[href="/press/2027-horizon"]')).toBeHidden();
+  await page.getByRole("button", { name: "Load more news" }).click();
+  await expect(
+    page.getByRole("link", { name: /A Quick Look at the 2027 Horizon/ }),
+  ).toBeVisible();
   await expect(page.locator(".ncoga-press-placeholder").first()).toBeVisible();
   const fisherman = page.getByRole("link", {
     name: /The Fisherman: Storytelling/,
@@ -362,10 +408,31 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
   await expect(
     page.getByRole("link", { name: /Restore Ghana/ }),
   ).toHaveAttribute("href", "/press/restore-ghana");
-  await expect(page.locator(".ncoga-press-lead")).toHaveAttribute(
-    "href",
-    "/press/we-are-all-javits-frimpong",
+  await expect(
+    page.getByRole("link", { name: /We Are All Javits Frimpong/ }),
+  ).toHaveAttribute("href", "/press/we-are-all-javits-frimpong");
+  await expect(
+    page.getByRole("link", {
+      name: /A Diaspora Conversation with Dr. Dabrinze, Getrude, and Michael/,
+    }),
+  ).toHaveAttribute("href", "/press/diaspora-conversation");
+
+  await page.goto("/press/diaspora-conversation");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "A Diaspora Conversation with Dr. Dabrinze, Getrude, and Michael",
   );
+  await expect(page.getByText(/Aska/)).toHaveCount(0);
+  await expect(page.getByText(/Dr\. Grace/)).toHaveCount(0);
+  await expect(page.getByText("Our Stories, Our Scars")).toBeVisible();
+  await expect(
+    page.getByText("Dr. Dabrinze, a licensed pediatric psychologist"),
+  ).toBeVisible();
+  const watch = page.getByRole("link", { name: "Watch on Instagram" });
+  await expect(watch).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/reel/Dfnzkq1E8g9/",
+  );
+  await expect(watch).toHaveAttribute("target", "_blank");
 
   await page.goto("/press/we-are-all-javits-frimpong");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
@@ -463,10 +530,12 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
 
   await page.goto("/press/first-general-members-meeting");
   await expect(
-    page.getByRole("link", {
-      name: "Saturday, November 7, 2026 | 12:00 noon–1:00 PM EST",
-    }),
-  ).toHaveAttribute("href", "/ncoga-yay/events");
+    page.getByRole("link", { name: "Watch on YouTube" }),
+  ).toHaveAttribute("href", "https://youtu.be/BwCKNCsvpW0");
+  await expect(page.locator("iframe")).toHaveAttribute(
+    "src",
+    /youtube-nocookie\.com\/embed\/BwCKNCsvpW0/,
+  );
   await expect(page.locator('a[href*="zoom.us"]')).toHaveCount(0);
 
   await page.goto("/events");
@@ -495,7 +564,7 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
     page.getByRole("heading", { name: "Council Leaders Internal Meeting" }),
   ).toBeVisible();
   await expect(
-    page.getByText("Friday, November 6, 2026 | 7:00 PM EST"),
+    page.getByText("Friday, December 11, 2026 | 6:00 PM EST"),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
@@ -506,10 +575,31 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
     page.getByText("Saturday, November 7, 2026 | 12:00 noon–1:00 PM EST"),
   ).toBeVisible();
   await expect(page.getByText("Via Zoom")).toHaveCount(2);
-  await expect(page.locator("img[alt*='Council Leaders']")).toBeVisible();
+  await expect(
+    page.locator("img[alt*='Council Leadership Internal Meeting']"),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Activate. Connect. Execute. Expand."),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "This meeting is exclusively for NCOGA YAY Council Leadership.",
+    ),
+  ).toBeVisible();
   await expect(page.locator("img[alt*='First General Meeting']")).toBeVisible();
-  await expect(page.getByText("Meeting details coming soon.")).toHaveCount(5);
-  await expect(page.getByText("Coming Soon", { exact: true })).toHaveCount(5);
+  await expect(
+    page.getByRole("link", {
+      name: "Read the reflection and watch the recording",
+    }),
+  ).toHaveAttribute("href", "/press/first-general-members-meeting");
+  await expect(
+    page.getByText(
+      "The time and place will be posted when the pillar sets them.",
+    ),
+  ).toHaveCount(5);
+  await expect(page.getByText("Date to follow", { exact: true })).toHaveCount(
+    5,
+  );
   await expect(page.getByText("October 2026")).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "Visit Education Pillar" }),
@@ -570,6 +660,23 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
   await expect(
     page.getByText("no single location you have to travel to participate"),
   ).toBeVisible();
+  await expect(page.locator(".ncoga-program h2")).toHaveText([
+    "NCOGA YAY Ambassador Program",
+    "Explore Our 2027 Programs & Initiatives",
+    "We Dey! Community Beach Day",
+    "Mission 50,000",
+  ]);
+  await expect(
+    page.getByRole("link", { name: "View 2027 Initiatives Here" }),
+  ).toHaveAttribute("href", "#programs-ahead");
+  await expect(
+    page.locator("img[alt*='2027 Programs and Initiatives']"),
+  ).toBeVisible();
+  await expect(page.locator(".ncoga-ahead-flyer img")).toBeVisible();
+  await expect(page.getByRole("link", { name: /All pillars/ })).toHaveAttribute(
+    "href",
+    /ALLPillarInitiatives\.pdf/,
+  );
   await expect(
     page.getByRole("link", { name: "Internal & Public Affairs" }),
   ).toHaveAttribute("href", "/ncoga-yay/pillars/internal-public-affairs");
@@ -589,12 +696,71 @@ test("Press, Events, Partner, Programs, and pillars use the September draft", as
       name: "Community Engagement, Health & Philanthropy Pillar Meeting",
     }),
   ).toHaveAttribute("href", "/ncoga-yay/events");
-  await expect(page.getByText("Meeting details coming soon.")).toBeVisible();
+  await expect(
+    page.getByText(
+      "The time and place will be posted when the pillar sets them.",
+    ),
+  ).toBeVisible();
   await expect(page.getByRole("button", { name: "Mabel Adu" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Martina Antwi" })).toHaveCount(
     0,
   );
   await expect(page.getByText("ages 18")).toHaveCount(0);
+  await expect(page.getByText("Date to follow")).toBeVisible();
+  await expect(page.getByText("October 2026")).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: /Download the minutes/ }),
+  ).toHaveCount(0);
+  const communityGuide = page.getByRole("link", {
+    name: "Community Engagement, Health & Philanthropy Initiatives through December 2027 Download the guide",
+  });
+  await expect(communityGuide).toHaveAttribute(
+    "href",
+    /Community%20Engagement/,
+  );
+  await expect(page.locator(".ncoga-ahead-flyer img")).toBeVisible();
+
+  await page.goto("/ncoga-yay/pillars/internal-public-affairs");
+  await expect(
+    page.getByRole("link", {
+      name: "Internal Affairs Initiatives through December 2027 Download the guide",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", {
+      name: "Public Affairs Initiatives through December 2027 Download the guide",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("Date to follow")).toBeVisible();
+  const minutes = page.getByRole("link", {
+    name: "Meeting minutes Saturday, November 7, 2026 Download the minutes",
+  });
+  await expect(minutes).toHaveAttribute(
+    "href",
+    /First%20General%20Meeting%20Minutes/,
+  );
+  await expect(
+    page.locator("img[alt*='first general membership meeting minutes']"),
+  ).toBeVisible();
+
+  await page.goto("/ncoga-yay/pillars/public-communications");
+  const communicationLeaders = page.locator(".ncoga-yay-council-grid button");
+  await expect(communicationLeaders.nth(0)).toContainText(
+    "Michael Dwamena-Ansong",
+  );
+  await expect(communicationLeaders.nth(1)).toContainText("Getrude Eshun");
+  await communicationLeaders.nth(0).click();
+  await expect(
+    page.getByRole("dialog").getByText("Chair of Public Communications"),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("dialog").getByText("Co-Chair of Public Communications"),
+  ).toHaveCount(0);
+
+  await page.goto("/ncoga-yay");
+  const council = page.locator(".ncoga-yay-council-grid button");
+  await expect(council.nth(0)).toContainText("Akwasi");
+  await expect(council.nth(1)).toContainText("Anna Agbotse, MPA");
 });
 
 for (const width of [375, 1440]) {

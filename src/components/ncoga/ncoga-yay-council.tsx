@@ -54,7 +54,12 @@ export function NcogaYayCouncil({ names }: { names?: readonly string[] }) {
                     {yayCouncilInitials(leader.name)}
                   </span>
                 )}
-                <span className="ncoga-yay-leader-name">{leader.name}</span>
+                <span className="ncoga-yay-leader-id">
+                  <span className="ncoga-yay-leader-name">{leader.name}</span>
+                  {leader.role ? (
+                    <span className="ncoga-yay-leader-role">{leader.role}</span>
+                  ) : null}
+                </span>
                 {leader.bio ? (
                   <span className="ncoga-yay-leader-bio">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -85,6 +90,9 @@ export function NcogaYayCouncil({ names }: { names?: readonly string[] }) {
             >
               <DialogHeader className="ncoga-yay-leader-dialog-header">
                 <DialogTitle>{leader.name}</DialogTitle>
+                {leader.role ? (
+                  <p className="ncoga-yay-leader-dialog-role">{leader.role}</p>
+                ) : null}
               </DialogHeader>
               <div className="ncoga-yay-leader-dialog-body">
                 {leader.image && leader.width && leader.height ? (
