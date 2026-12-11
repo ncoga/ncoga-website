@@ -1,5 +1,9 @@
 # Project progress
 
+## 2026-12-10 — YAY hero film in WebKit and Firefox
+
+**Completed locally:** The hero film no longer uses a CSS transform on the YouTube iframe. The page allows that embed to autoplay, and the player is muted and started when it is ready. Play stays available until the film is actually running.
+
 ## 2026-12-10 — Portraits, 2027 guides, and editorial updates
 
 **Completed locally:** New portraits for Anna Agbotse, Getrude Eshun, and Shumuel Ofosu-Koranteng. Daphne Johnson replaces Tizard Ofori Twum Carlton, with her supplied biography as Co-Chair of Internal Affairs. Published biographies already matched the updated sheet. Pillar pages and Our Programs link to the 2027 initiative PDFs. Press leads with Our Next Steps, the 2027 horizon, and the November 7 meeting, and keeps earlier stories behind Load more news. Stories without a photograph use the site’s Kente-strip and Adinkrahene studies. The diaspora conversation keeps a placeholder recording link. The November 7 meeting is a reflection with the YouTube recording and is listed with past events. Council pages no longer carry the biography note, and the footer no longer credits a maker.

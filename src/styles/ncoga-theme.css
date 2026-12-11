@@ -1980,19 +1980,25 @@
   inset: 0;
   pointer-events: none;
 }
-.ncoga-yay-film iframe,
-.ncoga-yay-film-still {
+.ncoga-yay-film-frame {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 177.78vh;
-  height: 56.25vw;
-  min-width: 100%;
-  min-height: 100%;
+  width: max(100%, 177.78vh);
+  height: max(100%, 56.25vw);
+  transform: translate(-50%, -50%) scale(1.14);
+}
+.ncoga-yay-film iframe,
+.ncoga-yay-film-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border: 0;
   pointer-events: none;
-  transform: translate(-50%, -50%);
-  background: var(--ncoga-heritage);
+}
+.ncoga-yay-film[data-awaiting-playback] iframe {
+  pointer-events: auto;
 }
 .ncoga-yay-film-control {
   position: absolute;
