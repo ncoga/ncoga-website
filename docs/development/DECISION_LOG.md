@@ -1,5 +1,13 @@
 # Decision log
 
+## Browser smoke install ignores the Microsoft apt source — 2026-12-11
+
+**Status:** Implemented locally.
+
+**Decision:** The browser workflows remove Microsoft apt source files before Playwright installs system dependencies.
+
+**Reason:** On Ubuntu 26.04 runners, `packages.microsoft.com` sometimes returns 403. That fails `apt-get update` during `playwright install --with-deps`, so the smoke job fails before any test runs. The same commit’s other smoke run installed Chromium and passed.
+
 ## Minutes, press order, Michael’s name, council order, and contact — 2026-12-10
 
 **Status:** Implemented locally.

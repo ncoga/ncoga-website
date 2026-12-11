@@ -1,5 +1,9 @@
 # Project progress
 
+## 2026-12-11 — Browser smoke install ignores the Microsoft apt source
+
+**Completed locally:** CI and the weekly browser workflow remove the runner’s Microsoft apt source before Playwright installs browser dependencies, so a 403 from that source does not fail the job.
+
 ## 2026-12-10 — Minutes, press order, Michael’s name, council order, and contact
 
 **Completed locally:** Internal Affairs publishes the November 7 minutes with a cover preview. Pillar meetings say the date will follow. Press leads the second row with the Instagram Live and archives the 2027 horizon story. Michael Dwamena-Ansong is Chair and listed before Getrude on Public Communications. The YAY council grid is alphabetical by first name. Contact addresses Young Adults and Youth and notes a reply in about 48 hours.
