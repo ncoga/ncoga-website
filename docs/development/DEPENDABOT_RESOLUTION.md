@@ -1,6 +1,23 @@
 # Dependabot intake on `release/dev`
 
-**2026-10-16.** The owner designated `release/dev` for implementation and dependency intake. Dependabot's npm and GitHub Actions targets, the pull request template, and both PR policy jobs now follow that branch. The nine existing PRs were retargeted from `main` to `release/dev`. Dependabot then closed those PRs and removed their head branches without merging them, so their reviewed changes were applied directly to `release/dev`.
+**2026-12-10.** The seven open Dependabot pull requests were reviewed and applied together on `chore/security-dependabot-dec`. CodeQL init and analyze move together to 4.39.5, because updating only one of them fails the CodeQL job. Next.js 16.4.6 is the current security release for this line; `next upgrade --agent=security` reports no further security update.
+
+| Pull request                                                                                                    | Change                                                                   |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [#53](https://github.com/ncoga/ncoga-website/pull/53)                                                           | gsap 3.15.1, Next.js 16.4.6, tailwind-merge 3.7.3                        |
+| [#57](https://github.com/ncoga/ncoga-website/pull/57)                                                           | Development minor and patch updates, including eslint-config-next 16.4.6 |
+| [#49](https://github.com/ncoga/ncoga-website/pull/49)                                                           | pnpm/action-setup 6.1.1                                                  |
+| [#55](https://github.com/ncoga/ncoga-website/pull/55)                                                           | dependency-review-action 5.0.1                                           |
+| [#58](https://github.com/ncoga/ncoga-website/pull/58)                                                           | anchore/sbom-action 0.24.4                                               |
+| [#59](https://github.com/ncoga/ncoga-website/pull/59) and [#60](https://github.com/ncoga/ncoga-website/pull/60) | CodeQL init and analyze 4.39.5, applied as one change                    |
+
+Vitest and its coverage package move from 4.1.10 to 4.1.12 for the published path-traversal and mock-registration fixes. Transitive overrides in `pnpm-workspace.yaml` bring sharp to 0.35.6 and patch brace-expansion, cross-spawn, js-yaml 4, proxy-addr, body-parser, systeminformation, ip-address, and Vite inside their current major lines.
+
+Three moderate development-only findings remain. `minimatch` 10.2.6 is required by `@typescript-eslint/typescript-estree` 8.71.1, and the published fix is minimatch 11. `glob` 7.2.3 remains through `@lhci/cli` → `chrome-launcher` → `rimraf` 3, which cannot take glob 14. Production `pnpm security:audit` reports no known vulnerabilities.
+
+## 2026-10-16
+
+The owner designated `release/dev` for implementation and dependency intake. Dependabot's npm and GitHub Actions targets, the pull request template, and both PR policy jobs now follow that branch. The nine existing PRs were retargeted from `main` to `release/dev`. Dependabot then closed those PRs and removed their head branches without merging them, so their reviewed changes were applied directly to `release/dev`.
 
 | Former PR                                           | Change applied on `release/dev`                                          | Commit    |
 | --------------------------------------------------- | ------------------------------------------------------------------------ | --------- |
