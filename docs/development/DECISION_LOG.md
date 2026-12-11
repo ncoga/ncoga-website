@@ -1,5 +1,45 @@
 # Decision log
 
+## Minutes, press order, Michael’s name, council order, and contact — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** Internal & Public Affairs offers the November 7, 2026 general meeting minutes beside a cover preview. Pillar meeting lines say “Date to follow.” On Press & Media, the Instagram Live conversation takes the place of “A Quick Look at the 2027 Horizon,” and that horizon story moves into the archive. Michael Dwamena-Ansong is named Chair of Public Communications and is listed before Getrude Eshun on that pillar. The full NCOGA YAY council grid is alphabetical by first name. The contact page addresses questions about NCOGA Young Adults and Youth and asks for about 48 hours for a reply.
+
+**Reason:** The owner supplied the minutes, the name and role correction, and the requested order and contact wording.
+
+## Linked pillar notes, portrait guides, and the 2027 programs section — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** In “Our Next Steps,” the six pillar paragraphs are gold-ruled notes. Each pillar name is a highlighted link to its page. Internal Affairs and Public Affairs both go to Internal & Public Affairs. Pillar “What’s ahead” sections use the same portrait guide cover beside the download as Our Programs. The supplied 2027 Programs & Initiatives flyer is a section after the Ambassador Program. “View 2027 Initiatives Here” scrolls to What’s ahead on that page, and the scroll is instant when reduced motion is requested.
+
+**Reason:** The owner asked for linked pillar bullets, the portrait treatment on pillar pages, and the new programs section with that flyer and an in-page scroll.
+
+## Initiative guide previews and program order — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** Each 2027 initiative download shows the first page of its own PDF, cropped to the title, with the pillar name on the control. Our Programs places Mission 50,000 after We Dey! Community Beach Day. The What’s ahead section keeps a portrait frame for a flyer; the combined guide cover holds that frame until a separate flyer is supplied.
+
+**Reason:** The owner asked for a preview that shows which guide belongs to which pillar, a more playful download, the Mission 50,000 move, and room for a What’s ahead flyer.
+
+## Dr. Dabrinze, the Instagram reel, and the December council meeting — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** The diaspora conversation refers to Dr. Dabrinze. Watch on Instagram points to `https://www.instagram.com/reel/Dfnzkq1E8g9/`. The share-tracking parameter on the supplied link is omitted. The Council Leaders Internal Meeting listing uses the December 11, 2026 flyer and the owner’s synopsis: Friday, December 11, 2026, 6:00 PM EST, via Zoom, facilitated by Internal Affairs, closed to council leadership, with the 2027 line Activate. Connect. Execute. Expand. No Zoom URL is published.
+
+**Reason:** The owner supplied the preferred name, the recording, the new flyer, and the meeting synopsis.
+
+## Diaspora conversation, Anna’s portrait, and Kuukua — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** The diaspora conversation uses the supplied Instagram Live graphic for Our Stories, Our Scars. The article names Dr. Grace Dabrinze, Getrude Eshun, RN, and moderator Michael Ansong-Dwamena, the Wednesday, November 11, 2026, 6:30 PM EST time, and the themes supplied by the owner. It does not mention Aska’s artwork. The watch link goes to the published NCOGA YAY Instagram, `https://www.instagram.com/ncogayay`, because the flyer says the live was there and a separate recording URL was not supplied. Anna Agbotse’s card uses `anna-agbotse-2.JPEG`. Kuukua Abraham is removed from the council roster and from Internal & Public Affairs.
+
+**Reason:** The owner supplied the event graphic and asked for the conversation to be published without the artwork line, for Kuukua to leave the council page, and for Anna’s newer portrait.
+
 ## YAY hero film in WebKit and Firefox — 2026-12-10
 
 **Status:** Implemented locally.

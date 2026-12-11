@@ -1,5 +1,25 @@
 # Project progress
 
+## 2026-12-10 — Minutes, press order, Michael’s name, council order, and contact
+
+**Completed locally:** Internal Affairs publishes the November 7 minutes with a cover preview. Pillar meetings say the date will follow. Press leads the second row with the Instagram Live and archives the 2027 horizon story. Michael Dwamena-Ansong is Chair and listed before Getrude on Public Communications. The YAY council grid is alphabetical by first name. Contact addresses Young Adults and Youth and notes a reply in about 48 hours.
+
+## 2026-12-10 — Linked pillar notes, portrait guides, and the 2027 programs section
+
+**Completed locally:** Our Next Steps links each pillar note to its page. Pillar What’s ahead sections show the guide cover in a portrait frame beside the download. Our Programs adds Explore Our 2027 Programs & Initiatives after the Ambassador Program, with the supplied flyer and a button that scrolls to What’s ahead.
+
+## 2026-12-10 — Initiative guide previews and program order
+
+**Completed locally:** Initiative downloads show a cover preview and name the pillar. Mission 50,000 sits under We Dey! on Our Programs. What’s ahead reserves a portrait frame, currently filled by the combined guide cover.
+
+## 2026-12-10 — Dr. Dabrinze, the reel, and the December council meeting
+
+**Completed locally:** The diaspora conversation uses Dr. Dabrinze and links to the Instagram reel. The Council Leaders Internal Meeting uses the December 11 flyer, 6:00 PM EST, and the supplied closeout synopsis. The listing stays upcoming and does not include a Zoom link.
+
+## 2026-12-10 — Diaspora conversation, Anna’s portrait, and Kuukua
+
+**Completed locally:** The diaspora conversation article uses the Our Stories, Our Scars graphic and the flyer’s participants, time, and themes. Aska’s artwork is gone. Watch on Instagram links to the published NCOGA YAY account. Anna Agbotse uses the newer square portrait. Kuukua Abraham is no longer on the council roster or the Internal & Public Affairs pillar.
+
 ## 2026-12-10 — YAY hero film in WebKit and Firefox
 
 **Completed locally:** The hero film no longer uses a CSS transform on the YouTube iframe. The page allows that embed to autoplay, and the player is muted and started when it is ready. The smoke test checks the embed and the pause control, and does not wait for YouTube to deliver media.

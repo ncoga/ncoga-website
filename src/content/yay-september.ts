@@ -77,6 +77,16 @@ export const programsIntro = {
   ],
 } as const;
 
+export const explore2027 = {
+  title: "Explore Our 2027 Programs & Initiatives",
+  paragraphs: [
+    "2027 marks a new chapter for NCOGA Young Adult & Youth as we move from planning to action.",
+    "Across our five pillars and organization-wide initiatives, we are creating opportunities for Ghanaian young adults and youth across the global diaspora to connect, develop their potential, contribute their expertise, and strengthen our communities.",
+  ],
+  marks: "2027: Activate. Connect. Execute. Expand.",
+  action: "View 2027 Initiatives Here",
+} as const;
+
 export const mission50000 = {
   title: "Mission 50,000",
   line: "Expanding Our Reach. Strengthening Our Connections.",
@@ -131,13 +141,16 @@ export const generalMembersMeetingWhen =
 export const upcomingMeetings = [
   {
     title: "Council Leaders Internal Meeting",
-    when: "Friday, November 6, 2026 | 7:00 PM EST",
+    when: "Friday, December 11, 2026 | 6:00 PM EST",
     place: "Via Zoom",
-    body: "A focused leadership meeting to review progress, align priorities, and prepare for the next phase of NCOGA YAY’s work.",
-    audience: "For NCOGA YAY Council Leadership only.",
+    body: [
+      "As we close out 2026 and prepare for 2027, NCOGA YAY Council Leaders will convene to review organizational progress, strengthen leadership alignment, and establish priorities for the year ahead.",
+      "Facilitated by NCOGA YAY Internal Affairs, the meeting will focus on organizational direction, membership engagement, operational readiness, and key initiatives supporting our 2027 vision: Activate. Connect. Execute. Expand.",
+    ],
+    audience: "This meeting is exclusively for NCOGA YAY Council Leadership.",
     image: {
-      src: "/images/council-meeting.png",
-      alt: "Council Leaders Internal Meeting flyer. Friday, November 6, 2026, 7:00 PM EST, via Zoom.",
+      src: "/images/council-leaders-internal-meeting.PNG",
+      alt: "NCOGA YAY Council Leadership Internal Meeting flyer for 2026 Organizational Closeout and 2027 Readiness. Friday, December 11, 2026, 6:00 PM EST, via Zoom. Facilitated by NCOGA YAY Internal Affairs.",
       width: 1122,
       height: 1402,
     },
@@ -255,7 +268,7 @@ type SeptemberPillar = {
 
 export const meetingDetailsComingSoon =
   "The time and place will be posted when the pillar sets them.";
-export const pillarMeetingWhen = "October 2026";
+export const pillarMeetingWhen = "Date to follow";
 
 export const yaySeptemberBySlug = {
   education: {

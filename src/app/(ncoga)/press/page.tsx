@@ -66,7 +66,7 @@ export default function NcogaPressPage() {
           />
           <div className="ncoga-press-rows">
             <PressStory
-              article={horizon}
+              article={diaspora}
               className="ncoga-press-row is-reverse"
               heading="h2"
               sizes={rowSizes}
@@ -117,7 +117,7 @@ export default function NcogaPressPage() {
               sizes={rowSizes}
             />
             <PressStory
-              article={diaspora}
+              article={horizon}
               className="ncoga-press-row"
               heading="h2"
               sizes={rowSizes}

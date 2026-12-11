@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import type { InitiativeDownload as InitiativeDownloadContent } from "@/content/yay-initiatives";
 
 type Phase = "idle" | "downloading" | "downloaded";
 
@@ -11,15 +12,19 @@ const phaseLabel: Record<Exclude<Phase, "idle">, string> = {
   downloaded: "Downloaded",
 };
 
+type InitiativeDownloadProps = InitiativeDownloadContent & {
+  variant?: "card" | "button";
+};
+
 export function InitiativeDownload({
   href,
   fileName,
+  pillar,
+  document,
   label,
-}: {
-  href: string;
-  fileName: string;
-  label: string;
-}) {
+  preview,
+  variant = "card",
+}: InitiativeDownloadProps) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [announcement, setAnnouncement] = useState("");
   const timers = useRef<number[]>([]);
@@ -47,9 +52,33 @@ export function InitiativeDownload({
   }
 
   return (
-    <div className="ncoga-download-wrap">
-      <Button asChild className="ncoga-download">
-        <a href={href} download={fileName} onClick={begin}>
+    <div
+      className={
+        variant === "card" ? "ncoga-guide-wrap" : "ncoga-guide-wrap is-button"
+      }
+    >
+      <a
+        className={variant === "card" ? "ncoga-guide" : "ncoga-guide-button"}
+        href={href}
+        download={fileName}
+        onClick={begin}
+      >
+        {variant === "card" ? (
+          <span className="ncoga-guide-sheet">
+            <Image
+              src={preview.src}
+              alt=""
+              width={preview.width}
+              height={preview.height}
+              sizes="(max-width: 700px) 100vw, 340px"
+            />
+          </span>
+        ) : null}
+        <span className="ncoga-guide-copy">
+          <span className="ncoga-guide-pillar">{pillar}</span>
+          <span className="ncoga-guide-document">{document}</span>
+        </span>
+        <span className="ncoga-guide-action">
           <span className="ncoga-download-labels">
             <span
               className={phase === "idle" ? "is-current" : undefined}
@@ -70,8 +99,9 @@ export function InitiativeDownload({
               {phaseLabel.downloaded}
             </span>
           </span>
-        </a>
-      </Button>
+          <span className="ncoga-guide-chevron" aria-hidden="true" />
+        </span>
+      </a>
       <span className="sr-only" aria-live="polite">
         {announcement}
       </span>

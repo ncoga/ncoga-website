@@ -7,7 +7,11 @@ import { InitiativeDownload } from "@/components/ncoga/initiative-download";
 import { NcogaHeroWave } from "@/components/ncoga/ncoga-page-hero";
 import { NcogaYayCouncil } from "@/components/ncoga/ncoga-yay-council";
 import { Button } from "@/components/ui/button";
-import { pillarInitiatives } from "@/content/yay-initiatives";
+import {
+  firstGeneralMeetingMinutes,
+  firstGeneralMeetingMinutesBody,
+  pillarInitiatives,
+} from "@/content/yay-initiatives";
 import { pillarCouncilLeaders } from "@/content/yay-council";
 import {
   getPillarStories,
@@ -143,24 +147,33 @@ export default async function YayPillarPage({ params }: PillarPageProps) {
         className="ncoga-section ncoga-editorial ncoga-ahead is-heritage"
         aria-labelledby="pillar-ahead"
       >
-        <div className="ncoga-container ncoga-ahead-inner">
-          <div>
-            <span className="ncoga-eyebrow">Through December 2027</span>
-            <h2 id="pillar-ahead" className="ncoga-heading">
-              What&apos;s ahead in 2027?
-            </h2>
-            <p>{ahead.body}</p>
-          </div>
-          <div className="ncoga-actions">
-            {ahead.downloads.map((download) => (
-              <InitiativeDownload
-                key={download.href}
-                href={download.href}
-                fileName={download.fileName}
-                label={download.label}
-              />
-            ))}
-          </div>
+        <div className="ncoga-container ncoga-ahead-stack">
+          {ahead.downloads.map((download, index) => (
+            <div className="ncoga-ahead-inner has-flyer" key={download.href}>
+              <div>
+                {index === 0 ? (
+                  <>
+                    <span className="ncoga-eyebrow">Through December 2027</span>
+                    <h2 id="pillar-ahead" className="ncoga-heading">
+                      What&apos;s ahead in 2027?
+                    </h2>
+                    <p>{ahead.body}</p>
+                  </>
+                ) : null}
+                <InitiativeDownload {...download} variant="button" />
+              </div>
+              <figure className="ncoga-ahead-flyer">
+                <Image
+                  src={download.preview.src}
+                  alt={download.preview.alt}
+                  width={download.preview.width}
+                  height={download.preview.height}
+                  sizes="(max-width: 800px) 100vw, 420px"
+                />
+                <figcaption>{download.pillar}</figcaption>
+              </figure>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -250,6 +263,37 @@ export default async function YayPillarPage({ params }: PillarPageProps) {
           </div>
         </div>
       </section>
+
+      {pillar.slug === "internal-public-affairs" ? (
+        <section
+          className="ncoga-section ncoga-editorial is-sand"
+          aria-labelledby="meeting-minutes"
+        >
+          <div className="ncoga-container ncoga-ahead-inner has-flyer">
+            <div className="ncoga-editorial-prose">
+              <span className="ncoga-eyebrow">November 7, 2026</span>
+              <h2 id="meeting-minutes" className="ncoga-heading">
+                First general meeting minutes
+              </h2>
+              <p>{firstGeneralMeetingMinutesBody}</p>
+              <InitiativeDownload
+                {...firstGeneralMeetingMinutes}
+                variant="button"
+              />
+            </div>
+            <figure className="ncoga-ahead-flyer">
+              <Image
+                src={firstGeneralMeetingMinutes.preview.src}
+                alt={firstGeneralMeetingMinutes.preview.alt}
+                width={firstGeneralMeetingMinutes.preview.width}
+                height={firstGeneralMeetingMinutes.preview.height}
+                sizes="(max-width: 800px) 100vw, 420px"
+              />
+              <figcaption>November 7, 2026</figcaption>
+            </figure>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }
