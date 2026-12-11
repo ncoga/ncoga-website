@@ -39,7 +39,11 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install supported browsers
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        run: |
+          # Ubuntu 26.04 runners include a Microsoft apt source that sometimes
+          # returns 403 and makes Playwright's dependency install fail.
+          sudo find /etc/apt/sources.list.d -maxdepth 1 -type f -name '*microsoft*' -delete
+          pnpm exec playwright install --with-deps chromium firefox webkit
 
       - name: Run full browser matrix
         run: pnpm test:e2e

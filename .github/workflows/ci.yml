@@ -191,7 +191,11 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+        run: |
+          # Ubuntu 26.04 runners include a Microsoft apt source that sometimes
+          # returns 403 and makes Playwright's dependency install fail.
+          sudo find /etc/apt/sources.list.d -maxdepth 1 -type f -name '*microsoft*' -delete
+          pnpm exec playwright install --with-deps chromium
 
       - name: Run browser smoke suite
         run: pnpm test:smoke
