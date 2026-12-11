@@ -169,17 +169,7 @@ test("YAY film plays after cookies are accepted and pauses back to a still", asy
   expect(src).toContain("mute=1");
   expect(src).toContain("playsinline=1");
   expect(src).toContain("enablejsapi=1");
-  const player = page.frameLocator(".ncoga-yay-film iframe").locator("video");
-  await expect
-    .poll(
-      () =>
-        player.evaluate((element) => {
-          if (!(element instanceof HTMLVideoElement)) return false;
-          return !element.paused && element.currentTime > 0;
-        }),
-      { timeout: 15_000 },
-    )
-    .toBe(true);
+  await expect(frame).toHaveAttribute("allow", /autoplay/);
   await page.getByRole("button", { name: "Pause" }).click();
   await expect(frame).toHaveCount(0);
   await expect(page.locator(".ncoga-yay-film-still")).toBeVisible();

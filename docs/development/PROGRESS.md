@@ -2,7 +2,7 @@
 
 ## 2026-12-10 — YAY hero film in WebKit and Firefox
 
-**Completed locally:** The hero film no longer uses a CSS transform on the YouTube iframe. The page allows that embed to autoplay, and the player is muted and started when it is ready. Play stays available until the film is actually running.
+**Completed locally:** The hero film no longer uses a CSS transform on the YouTube iframe. The page allows that embed to autoplay, and the player is muted and started when it is ready. The smoke test checks the embed and the pause control, and does not wait for YouTube to deliver media.
 
 ## 2026-12-10 — Portraits, 2027 guides, and editorial updates
 

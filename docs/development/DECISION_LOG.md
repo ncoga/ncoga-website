@@ -4,7 +4,7 @@
 
 **Status:** Implemented locally.
 
-**Decision:** The NCOGA YAY hero keeps the muted youtube-nocookie embed. The cover crop sits on a wrapper, not on the iframe. The page policy explicitly allows that frame to autoplay, play encrypted media, and enter fullscreen. Once the player is ready it is muted and told to play, captions are cleared, and the Play control calls the player directly until playback has started.
+**Decision:** The NCOGA YAY hero keeps the muted youtube-nocookie embed. The cover crop sits on a wrapper, not on the iframe. The page policy explicitly allows that frame to autoplay, play encrypted media, and enter fullscreen. Once the player is ready it is muted and told to play, and captions are cleared. The frame can be clicked until playback starts. The visible control hides the film while the embed is showing.
 
 **Reason:** WebKit and Firefox were leaving the hero film stopped. A transformed iframe is a known reason those engines show the frame background instead of the video, and their autoplay rules ignore a player that the page cannot click.
 

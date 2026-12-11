@@ -154,16 +154,12 @@ export function NcogaYayHeroFilm() {
   }
 
   function onControlClick() {
-    if (started) {
+    if (playing) {
       setStarted(false);
       setUserChoice("pause");
       return;
     }
     setUserChoice("play");
-    const frame = frameRef.current;
-    if (!frame) return;
-    postCommand(frame, "mute");
-    postCommand(frame, "playVideo");
   }
 
   return (
@@ -197,7 +193,7 @@ export function NcogaYayHeroFilm() {
           className="ncoga-yay-film-control"
           onClick={onControlClick}
         >
-          {started ? "Pause" : "Play"}
+          {playing ? "Pause" : "Play"}
         </button>
       ) : null}
     </>
