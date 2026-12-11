@@ -142,22 +142,23 @@ export const upcomingMeetings = [
       height: 1402,
     },
   },
+] as const;
+
+export const pastEngagements = [
   {
     title: "NCOGA YAY First General Membership Meeting",
     when: generalMembersMeetingWhen,
     place: "Via Zoom",
-    body: "Join Council Leadership and fellow NCOGA YAY members as the branch comes together as one community.",
-    audience: "All NCOGA YAY members are encouraged to attend.",
+    body: "Council Leadership and members met as one community. The recording is published for anyone who could not attend.",
     image: {
       src: "/images/ncoga-yay-first-general-meeting-poster.png",
       alt: "NCOGA YAY First General Meeting flyer. Saturday, November 7, 2026, 12:00 noon to 1:00 PM EST, via Zoom.",
       width: 1122,
       height: 1402,
     },
+    href: "/press/first-general-members-meeting",
+    linkLabel: "Read the reflection and watch the recording",
   },
-] as const;
-
-export const pastEngagements = [
   {
     title: "The Fisherman",
     when: "September 2026 | New York City",
@@ -252,7 +253,8 @@ type SeptemberPillar = {
   visitLabel: string;
 };
 
-export const meetingDetailsComingSoon = "Meeting details coming soon.";
+export const meetingDetailsComingSoon =
+  "The time and place will be posted when the pillar sets them.";
 export const pillarMeetingWhen = "October 2026";
 
 export const yaySeptemberBySlug = {

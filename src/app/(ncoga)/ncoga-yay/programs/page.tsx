@@ -1,8 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { InitiativeDownload } from "@/components/ncoga/initiative-download";
 import { NcogaSuppliedHero } from "@/components/ncoga/ncoga-page-hero";
 import { Button } from "@/components/ui/button";
+import {
+  allPillarInitiatives,
+  allPillarInitiativesBody,
+} from "@/content/yay-initiatives";
 import { yayPillars } from "@/content/yay-pillars";
 import {
   ambassadorApplicationUrl,
@@ -109,6 +114,28 @@ export default function NcogaYayProgramsPage() {
                 <p className="ncoga-editorial-kicker">{weDey.marks}</p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="ncoga-section ncoga-editorial ncoga-ahead is-heritage"
+        aria-labelledby="programs-ahead"
+      >
+        <div className="ncoga-container ncoga-ahead-inner">
+          <div>
+            <span className="ncoga-eyebrow">Through December 2027</span>
+            <h2 id="programs-ahead" className="ncoga-heading">
+              What&apos;s ahead in 2027?
+            </h2>
+            <p>{allPillarInitiativesBody}</p>
+          </div>
+          <div className="ncoga-actions">
+            <InitiativeDownload
+              href={allPillarInitiatives.href}
+              fileName={allPillarInitiatives.fileName}
+              label={allPillarInitiatives.label}
+            />
           </div>
         </div>
       </section>

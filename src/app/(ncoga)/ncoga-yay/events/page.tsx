@@ -82,7 +82,7 @@ export default function NcogaYayEventsPage() {
               return (
                 <article key={pillar.slug}>
                   <h3>{copy.meetingTitle}</h3>
-                  <p className="ncoga-editorial-kicker">Coming Soon</p>
+                  <p className="ncoga-editorial-kicker">Date to follow</p>
                   <p>{copy.meetingBody}</p>
                   <p>{meetingDetailsComingSoon}</p>
                   <p>
@@ -105,24 +105,52 @@ export default function NcogaYayEventsPage() {
           <h2 id="past-events" className="ncoga-heading">
             {eventsIntro.pastTitle}
           </h2>
-          <div className="ncoga-editorial-stack">
+          <div className="ncoga-event-list">
             {pastEngagements.map((event) => (
-              <article key={event.title}>
-                <h3>
-                  {event.title === "The Fisherman" ? (
-                    <em>The Fisherman</em>
-                  ) : (
-                    event.title
-                  )}
-                </h3>
-                <p className="ncoga-editorial-kicker">{event.when}</p>
-                <p>
-                  {event.title === "The Fisherman" ? (
-                    <FishermanText text={event.body} />
-                  ) : (
-                    event.body
-                  )}
-                </p>
+              <article
+                key={event.title}
+                className={
+                  "image" in event && event.image
+                    ? "ncoga-event has-figure"
+                    : "ncoga-event"
+                }
+              >
+                {"image" in event && event.image ? (
+                  <figure className="ncoga-event-figure">
+                    <Image
+                      src={event.image.src}
+                      alt={event.image.alt}
+                      width={event.image.width}
+                      height={event.image.height}
+                      sizes="(max-width: 800px) 100vw, 42vw"
+                    />
+                  </figure>
+                ) : null}
+                <div>
+                  <h3>
+                    {event.title === "The Fisherman" ? (
+                      <em>The Fisherman</em>
+                    ) : (
+                      event.title
+                    )}
+                  </h3>
+                  <p className="ncoga-editorial-kicker">{event.when}</p>
+                  {"place" in event && event.place ? (
+                    <p className="ncoga-editorial-kicker">{event.place}</p>
+                  ) : null}
+                  <p>
+                    {event.title === "The Fisherman" ? (
+                      <FishermanText text={event.body} />
+                    ) : (
+                      event.body
+                    )}
+                  </p>
+                  {"href" in event && event.href ? (
+                    <p>
+                      <Link href={event.href}>{event.linkLabel}</Link>
+                    </p>
+                  ) : null}
+                </div>
               </article>
             ))}
           </div>

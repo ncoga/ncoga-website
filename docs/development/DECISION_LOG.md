@@ -1,5 +1,15 @@
 # Decision log
 
+## Council portraits, 2027 guides, and December updates — 2026-12-10
+
+**Status:** Implemented locally.
+
+**Decision:** Anna Agbotse, Getrude Eshun, and Shumuel Ofosu-Koranteng use the newly supplied portraits. Tizard Ofori Twum Carlton’s card and biography are removed. Daphne Johnson takes that place on the council and on the Internal & Public Affairs pillar. Her supplied biography names her Co-Chair of Internal Affairs. The other published biographies were compared with `public/pdfs/Updated Bios (All leaders) .md` and already matched, so those sentences stay. Irene’s public name remains Irene Dwamena-Ansong. That markdown file stays untracked. Each pillar page offers its 2026–December 2027 guide. Internal & Public Affairs offers the Internal Affairs guide and the Public Affairs guide. Our Programs offers the combined file. Press & Media publishes “Our Next Steps: Moving NCOGA YAY Forward” from the supplied PDF, including the graphic extracted from that file, and leads the index with that story, the 2027 horizon, and the November 7 meeting. Earlier stories sit behind Load more news. Stories without a photograph use the existing Kente-strip and Adinkrahene studies instead of an “image coming” label. The first general membership meeting is a reflection with the YouTube recording `https://youtu.be/BwCKNCsvpW0`, and the event listing is with past events. Pillar meetings that do not yet have a time say the date will follow. The diaspora conversation is published with the recording link set to `#` until the URL arrives. The article does not add a leadership meeting cadence, because the source says members should look for an email and does not name a recurring interval. The council sections no longer say that a biography is included where one has been published. The footer no longer credits a maker.
+
+**Reason:** The owner supplied new portraits, the updated biographies, Daphne Johnson’s biography, the pillar PDFs, the next-steps article, the November 7 recording, and a summary of the diaspora conversation, then asked for the latest announcements to lead Press & Media.
+
+**Reason:** The owner supplied new portraits, the updated biographies, the pillar PDFs, the next-steps article, the November 7 recording, and a summary of the diaspora conversation.
+
 ## Family support on the Javits Frimpong remembrance — 2026-10-30
 
 **Status:** Implemented locally.
