@@ -1,15 +1,36 @@
 import type { YayPillar } from "@/content/yay-pillars";
 
+export type InitiativePreview = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type InitiativeDownload = {
   href: string;
   fileName: string;
+  pillar: string;
+  document: string;
   label: string;
+  preview: InitiativePreview;
 };
 
 function pdf(fileName: string): Pick<InitiativeDownload, "href" | "fileName"> {
   return {
     href: `/pdfs/${encodeURIComponent(fileName)}`,
     fileName,
+  };
+}
+
+function cover(
+  src: string,
+  alt: string,
+): Pick<InitiativeDownload, "document" | "label" | "preview"> {
+  return {
+    document: "Initiatives through December 2027",
+    label: "Download the guide",
+    preview: { src, alt, width: 695, height: 900 },
   };
 }
 
@@ -36,7 +57,11 @@ export const pillarInitiatives: Record<
     downloads: [
       {
         ...pdf(educationGuide),
-        label: "Download the 2027 initiatives (PDF)",
+        pillar: "Education",
+        ...cover(
+          "/images/initiatives/education.png",
+          "Cover of the Education Pillar member initiative guide, 2026 through December 2027.",
+        ),
       },
     ],
   },
@@ -45,7 +70,11 @@ export const pillarInitiatives: Record<
     downloads: [
       {
         ...pdf(networkingGuide),
-        label: "Download the 2027 initiatives (PDF)",
+        pillar: "Networking & Career Growth",
+        ...cover(
+          "/images/initiatives/networking.png",
+          "Cover of the Networking and Career Growth member initiative guide, 2026 through December 2027.",
+        ),
       },
     ],
   },
@@ -54,7 +83,11 @@ export const pillarInitiatives: Record<
     downloads: [
       {
         ...pdf(communityGuide),
-        label: "Download the 2027 initiatives (PDF)",
+        pillar: "Community Engagement, Health & Philanthropy",
+        ...cover(
+          "/images/initiatives/community.png",
+          "Cover of the Community Engagement, Health and Philanthropy member initiative guide, 2026 through December 2027.",
+        ),
       },
     ],
   },
@@ -63,11 +96,19 @@ export const pillarInitiatives: Record<
     downloads: [
       {
         ...pdf(internalGuide),
-        label: "Download Internal Affairs initiatives (PDF)",
+        pillar: "Internal Affairs",
+        ...cover(
+          "/images/initiatives/internal-affairs.png",
+          "Cover of the Internal Affairs member initiative guide, 2026 through December 2027.",
+        ),
       },
       {
         ...pdf(publicAffairsGuide),
-        label: "Download Public Affairs initiatives (PDF)",
+        pillar: "Public Affairs",
+        ...cover(
+          "/images/initiatives/public-affairs.png",
+          "Cover of the Public Affairs member initiative guide, 2026 through December 2027.",
+        ),
       },
     ],
   },
@@ -76,7 +117,11 @@ export const pillarInitiatives: Record<
     downloads: [
       {
         ...pdf(communicationsGuide),
-        label: "Download the 2027 initiatives (PDF)",
+        pillar: "Public Communications",
+        ...cover(
+          "/images/initiatives/communications.png",
+          "Cover of the Public Communications member initiative guide, 2026 through December 2027.",
+        ),
       },
     ],
   },
@@ -84,8 +129,34 @@ export const pillarInitiatives: Record<
 
 export const allPillarInitiatives: InitiativeDownload = {
   ...pdf(allGuides),
-  label: "Download all pillar initiatives (PDF)",
+  pillar: "All pillars",
+  document: "Every pillar guide in one file",
+  label: "Download the guide",
+  preview: {
+    src: "/images/initiatives/all-pillars.png",
+    alt: "Cover of the NCOGA YAY 2026–2027 pillar initiatives guide.",
+    width: 695,
+    height: 900,
+  },
 };
 
 export const allPillarInitiativesBody =
   "Each pillar has written down the initiatives it is preparing through December 2027. This file gathers those guides in one place.";
+
+const meetingMinutesFile = "NCOGA YAY First General Meeting Minutes 2026.pdf";
+
+export const firstGeneralMeetingMinutes: InitiativeDownload = {
+  ...pdf(meetingMinutesFile),
+  pillar: "Meeting minutes",
+  document: "Saturday, November 7, 2026",
+  label: "Download the minutes",
+  preview: {
+    src: "/images/initiatives/first-general-meeting-minutes.png",
+    alt: "Cover of the NCOGA YAY first general membership meeting minutes, Saturday, November 7, 2026.",
+    width: 695,
+    height: 900,
+  },
+};
+
+export const firstGeneralMeetingMinutesBody =
+  "NCOGA YAY held its first general membership meeting on Saturday, November 7, 2026. These minutes are the public record of that gathering, for members who could not attend and for anyone who wants to look back at what was shared.";

@@ -70,7 +70,9 @@ export default function NcogaYayEventsPage() {
                   <h3>{meeting.title}</h3>
                   <p className="ncoga-editorial-kicker">{meeting.when}</p>
                   <p className="ncoga-editorial-kicker">{meeting.place}</p>
-                  <p>{meeting.body}</p>
+                  {meeting.body.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
                   <p>{meeting.audience}</p>
                 </div>
               </article>

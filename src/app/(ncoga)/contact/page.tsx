@@ -4,7 +4,7 @@ import { ncogaPageMetadata } from "@/lib/ncoga-metadata";
 
 const title = "Contact NCOGA | National Council of Ghanaian Associations";
 const description =
-  "Contact the National Council of Ghanaian Associations at its published general email address, info@ncoga.com.";
+  "For questions about NCOGA Young Adults and Youth, write to the council at info@ncoga.com. Please allow about 48 hours for a reply.";
 
 export const metadata = ncogaPageMetadata({
   title,
@@ -31,8 +31,20 @@ export default function NcogaContactPage() {
             <div className="ncoga-contact-intro">
               <p className="ncoga-lead">
                 For questions about the National Council of Ghanaian
-                Associations and its work, write to the council at its published
-                general address.
+                Associations Young Adults and Youth and its work, write to the
+                council at its published general address.
+                <a className="ncoga-contact-mark" href="#contact-reply">
+                  <sup>*</sup>
+                  <span className="sr-only"> Note about reply time</span>
+                </a>
+              </p>
+              <p
+                id="contact-reply"
+                className="ncoga-contact-note"
+                tabIndex={-1}
+              >
+                <span aria-hidden="true">* </span>
+                We read every message. Please allow about 48 hours for a reply.
               </p>
               <span className="ncoga-contact-mail-label">General contact</span>
               <a href="mailto:info@ncoga.com" className="ncoga-contact-mail">

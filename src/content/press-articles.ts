@@ -41,6 +41,10 @@ export type PressBlock =
       items: readonly { year: string; marks: string; body: string }[];
     }
   | { kind: "list"; items: readonly string[] }
+  | {
+      kind: "pillarNotes";
+      items: readonly { name: string; href: string; text: string }[];
+    }
   | { kind: "signoff"; lines: readonly string[] }
   | { kind: "actions"; actions: readonly PressAction[] }
   | {
@@ -210,6 +214,14 @@ const nextStepsGraphic: PressImage = {
   alt: "Our Next Steps 2027. Moving NCOGA YAY Forward, from the first General Body Meeting to the 2027 outlook. Pillar initiatives, organization-wide programs, and member engagement.",
   width: 1254,
   height: 1254,
+};
+
+const diasporaConversation: PressImage = {
+  kind: "image",
+  src: "/images/diaspora-conversation.png",
+  alt: "NCOGA YAY presents Our Stories, Our Scars: The Hidden Pain and Lasting Impact of the African Diaspora. An Instagram Live on Wednesday, November 11 at 6:30 PM EST, with Dr. Dabrinze, Getrude Eshun, RN, and moderator Michael Ansong-Dwamena.",
+  width: 1086,
+  height: 1448,
 };
 
 const meetingPoster: PressImage = {
@@ -959,28 +971,39 @@ export const pressArticles = [
         text: "Each pillar is developing initiatives that reflect its area of responsibility and the interests of the members it serves.",
       },
       {
-        kind: "paragraph",
-        text: "Education is developing the NCOGA YAY Scholarship Compass, a website-based scholarship search resource intended to help Ghanaian diaspora youth explore U.S. educational opportunities from bachelor’s through doctoral studies.",
-      },
-      {
-        kind: "paragraph",
-        text: "Networking & Career Growth is preparing quarterly Industry Roundtables, connecting members with professionals across different fields, alongside a proposed Resume Review Window offering recruiter feedback.",
-      },
-      {
-        kind: "paragraph",
-        text: "Internal Affairs is focusing on organizational accessibility and communication, including NCOGA YAY Leader Chats, which will introduce members to the individuals helping lead the organization.",
-      },
-      {
-        kind: "paragraph",
-        text: "Public Affairs is developing Partnership & Support Pathways, creating a more consistent process for evaluating external opportunities, connecting them with the appropriate pillars, and maintaining meaningful institutional relationships.",
-      },
-      {
-        kind: "paragraph",
-        text: "Public Communications will continue strengthening the website, social media, storytelling, and educational content through Diaspora Communications & Education. The pillar is also developing Sudden Pop-Outs, spontaneous social and fundraising experiences that bring members together.",
-      },
-      {
-        kind: "paragraph",
-        text: "Community Engagement, Health & Philanthropy is developing three focused areas: community health and wellness, financial literacy and economic empowerment, and community outreach and philanthropy. Planned activities include health screenings, educational workshops, donation drives, and volunteer opportunities.",
+        kind: "pillarNotes",
+        items: [
+          {
+            name: "Education",
+            href: "/ncoga-yay/pillars/education",
+            text: "is developing the NCOGA YAY Scholarship Compass, a website-based scholarship search resource intended to help Ghanaian diaspora youth explore U.S. educational opportunities from bachelor’s through doctoral studies.",
+          },
+          {
+            name: "Networking & Career Growth",
+            href: "/ncoga-yay/pillars/networking-career-growth",
+            text: "is preparing quarterly Industry Roundtables, connecting members with professionals across different fields, alongside a proposed Resume Review Window offering recruiter feedback.",
+          },
+          {
+            name: "Internal Affairs",
+            href: "/ncoga-yay/pillars/internal-public-affairs",
+            text: "is focusing on organizational accessibility and communication, including NCOGA YAY Leader Chats, which will introduce members to the individuals helping lead the organization.",
+          },
+          {
+            name: "Public Affairs",
+            href: "/ncoga-yay/pillars/internal-public-affairs",
+            text: "is developing Partnership & Support Pathways, creating a more consistent process for evaluating external opportunities, connecting them with the appropriate pillars, and maintaining meaningful institutional relationships.",
+          },
+          {
+            name: "Public Communications",
+            href: "/ncoga-yay/pillars/public-communications",
+            text: "will continue strengthening the website, social media, storytelling, and educational content through Diaspora Communications & Education. The pillar is also developing Sudden Pop-Outs, spontaneous social and fundraising experiences that bring members together.",
+          },
+          {
+            name: "Community Engagement, Health & Philanthropy",
+            href: "/ncoga-yay/pillars/community-health-philanthropy",
+            text: "is developing three focused areas: community health and wellness, financial literacy and economic empowerment, and community outreach and philanthropy. Planned activities include health screenings, educational workshops, donation drives, and volunteer opportunities.",
+          },
+        ],
       },
       {
         kind: "paragraph",
@@ -1066,31 +1089,35 @@ export const pressArticles = [
   },
   {
     slug: "diaspora-conversation",
-    title: "A Diaspora Conversation with Dr. Grace, Getrude, and Michael",
-    kicker: "Event highlight",
-    when: "2026",
-    dek: "A conversation on diaspora experience, storytelling, cultural identity, and staying connected to heritage.",
+    title: "A Diaspora Conversation with Dr. Dabrinze, Getrude, and Michael",
+    kicker: "Instagram Live",
+    when: "Wednesday, November 11, 2026",
+    dek: "Our Stories, Our Scars brought Dr. Dabrinze, Getrude Eshun, and Michael Ansong-Dwamena together for a conversation on diaspora experience and heritage.",
     linkLabel: "Read the conversation",
     description:
-      "Dr. Grace, Getrude, and Michael from Public Communications discuss diaspora experience, storytelling, cultural identity, Aska’s artwork, and staying connected to heritage.",
-    indexFigure: placeholder("sand", "A conversation"),
-    heroFigure: placeholder("heritage", "A conversation"),
+      "Public Communications hosted Our Stories, Our Scars on Instagram Live, with Dr. Dabrinze, Getrude Eshun, and moderator Michael Ansong-Dwamena.",
+    indexFigure: diasporaConversation,
+    heroFigure: diasporaConversation,
     blocks: [
       {
         kind: "paragraph",
-        text: "Public Communications recently brought Dr. Grace, Getrude, and Michael together for a conversation with members of the diaspora.",
+        text: "On Wednesday, November 11, 2026, at 6:30 PM EST, NCOGA YAY Public Communications hosted an Instagram Live titled Our Stories, Our Scars: The Hidden Pain and Lasting Impact of the African Diaspora.",
       },
       {
         kind: "paragraph",
-        text: "The conversation explored diaspora experiences, storytelling, cultural identity, Aska’s artwork, and the sacrifices involved in moving forward while remaining connected to our heritage.",
+        text: "Dr. Dabrinze, a licensed pediatric psychologist, joined Getrude Eshun, RN, Co-Chair of Public Communications. Michael Ansong-Dwamena, Chair of Public Communications, moderated the conversation.",
+      },
+      {
+        kind: "paragraph",
+        text: "The conversation explored diaspora experiences, storytelling, cultural identity, and the sacrifices involved in moving forward while remaining connected to our heritage.",
       },
       {
         kind: "actions",
         actions: [
           {
-            href: "#",
-            label: "Watch the full recording",
-            external: false,
+            href: "https://www.instagram.com/reel/Dfnzkq1E8g9/",
+            label: "Watch on Instagram",
+            external: true,
             variant: "outline",
           },
         ],

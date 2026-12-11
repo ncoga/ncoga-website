@@ -21,10 +21,9 @@ export type YayCouncilLeader = {
 export const yayCouncilLeaders: readonly YayCouncilLeader[] = [
   {
     name: "Anna Agbotse, MPA",
-    image: "/images/council-leaders/anna-agbotse.jpeg",
-    width: 1290,
-    height: 2203,
-    photoPosition: "center 12%",
+    image: "/images/council-leaders/anna-agbotse-2.JPEG",
+    width: 2208,
+    height: 2208,
     bio: [
       "Anna Agbotse is a public administration professional and community leader passionate about diaspora engagement, social equity, and institutional development. She serves as Chair of Public Affairs and Co-Chair of Internal Affairs for NCOGA YAY, where she advances strategic partnerships, organizational development, and initiatives connecting young Ghanaians across the diaspora, including engagement with Ghana’s diplomatic missions in the U.S. and at the United Nations.",
       "Professionally, Anna works in Human Resources within the Office of Inclusion at one of the nation’s largest healthcare systems and serves on a Community Advisory Board for an NIH-supported mental health initiative focused on immigrant communities. She holds a Master of Public Administration from Rutgers University and received the Class of 1962 Presidential Public Service Award as its first undergraduate recipient in the history of Rutgers University. She has also received a special recognition award from the United States Senate and Congress.",
@@ -127,12 +126,12 @@ export const yayCouncilLeaders: readonly YayCouncilLeader[] = [
     ],
   },
   {
-    name: "Michael Ansong",
+    name: "Michael Dwamena-Ansong",
     image: "/images/council-leaders/Micheal .jpeg",
     width: 4032,
     height: 3024,
     bio: [
-      "Michael Ansong serves as Co-Chair of Public Communications for NCOGA YAY, where he supports strategic messaging, organizational outreach, and initiatives that strengthen engagement among young Ghanaians across the diaspora. His role focuses on promoting the organization’s mission, increasing visibility, and ensuring effective communication with members and the broader community.",
+      "Michael Dwamena-Ansong serves as Chair of Public Communications for NCOGA YAY, where he supports strategic messaging, organizational outreach, and initiatives that strengthen engagement among young Ghanaians across the diaspora. His role focuses on promoting the organization’s mission, increasing visibility, and ensuring effective communication with members and the broader community.",
       "Professionally, Michael is an Audit and Assurance professional and holds a Bachelor of Science in Accounting and Finance from Rutgers University–Camden. His background in financial analysis, accountability, and business operations brings a structured and analytical perspective to NCOGA YAY’s communications strategy and organizational development.",
     ],
   },
@@ -196,17 +195,6 @@ export const yayCouncilLeaders: readonly YayCouncilLeader[] = [
       "Professionally, Gaylord works in Health Informatics and Information Management at University Hospital and is also a photographer. He holds a Master of Computer Applications from Seton Hill University and a Bachelor’s degree in Marketing from Kumasi Technical University. Combining his background in technology, healthcare, and creative communications, he brings a multidisciplinary perspective to his work in community engagement and diaspora leadership.",
     ],
   },
-  {
-    name: "Kuukua Abraham",
-    image: "/images/council-leaders/kukua.JPG",
-    width: 1242,
-    height: 2208,
-    photoPosition: "center 36%",
-    bio: [
-      "Kuukua Abraham serves as Co-Chair of Internal Affairs for NCOGA YAY, where she supports internal operations, organizational planning, and coordination among council leaders and members. Her role focuses on strengthening administrative processes, improving operational efficiency, and supporting the effective implementation of the organization’s initiatives.",
-      "Kuukua holds a Bachelor of Science in Actuarial Science and a Master of Science in Applied Science from Minnesota State University, Mankato, where she was awarded a Graduate Assistantship. Her analytical background and academic experience bring valuable skills in strategic planning, problem-solving, and organizational management to NCOGA YAY.",
-    ],
-  },
 ];
 
 /** Owner assignment of council leaders to each pillar. Martina Antwi stays off the public roster until a photograph is available. */
@@ -214,13 +202,12 @@ export const pillarCouncilLeaders = {
   "internal-public-affairs": [
     "Anna Agbotse, MPA",
     "Daphne Johnson",
-    "Kuukua Abraham",
     "Irene Dwamena-Ansong",
   ],
   education: ["Derrick Dwamena", "Bennet Brown"],
   "public-communications": [
+    "Michael Dwamena-Ansong",
     "Getrude Eshun",
-    "Michael Ansong",
     "William Oppong",
   ],
   "community-health-philanthropy": [
@@ -239,11 +226,24 @@ export const pillarCouncilLeaders = {
 export const unpublishedCouncilBiography =
   "A biography for this council member has not been published yet.";
 
+function councilFirstName(name: string) {
+  const withoutNickname = name.replace(/[“"][^”"]+[”"]/g, " ");
+  const withoutCredentials = withoutNickname.split(",")[0] ?? withoutNickname;
+  const parts = withoutCredentials.trim().split(/\s+/).filter(Boolean);
+  const titles = new Set(["dr.", "dr"]);
+  return (
+    parts.find((part) => !titles.has(part.toLocaleLowerCase("en"))) ?? ""
+  ).toLocaleLowerCase("en");
+}
+
 export function visibleYayCouncilLeaders(names?: readonly string[]) {
   if (!names) {
-    return yayCouncilLeaders.filter(
-      (leader) => leader.name !== "Martina Antwi",
-    );
+    return yayCouncilLeaders
+      .filter((leader) => leader.name !== "Martina Antwi")
+      .slice()
+      .sort((a, b) =>
+        councilFirstName(a.name).localeCompare(councilFirstName(b.name), "en"),
+      );
   }
   return names.flatMap((name) => {
     const leader = yayCouncilLeaders.find((item) => item.name === name);

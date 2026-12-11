@@ -113,6 +113,17 @@ export function PressBlockView({ block }: { block: PressBlock }) {
           ))}
         </ul>
       );
+    case "pillarNotes":
+      return (
+        <ul className="ncoga-pillar-notes">
+          {block.items.map((item) => (
+            <li key={item.name}>
+              <Link href={item.href}>{item.name}</Link>{" "}
+              <EditorialText text={item.text} />
+            </li>
+          ))}
+        </ul>
+      );
     case "signoff":
       return (
         <p className="ncoga-article-signoff">

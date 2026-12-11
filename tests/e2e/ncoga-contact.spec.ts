@@ -19,6 +19,14 @@ test("Contact shows the verified general address without copied contact details"
     "A direct line to the council.",
   );
   await expect(
+    page.getByText(
+      "For questions about the National Council of Ghanaian Associations Young Adults and Youth and its work, write to the council at its published general address.",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Please allow about 48 hours for a reply."),
+  ).toBeVisible();
+  await expect(
     page.getByRole("link", { name: /info@ncoga.com/ }),
   ).toHaveAttribute("href", "mailto:info@ncoga.com");
   await expect(
